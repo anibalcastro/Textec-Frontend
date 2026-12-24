@@ -254,8 +254,6 @@ const RegistroMedicionCliente = ({ clientes }) => {
 
   /********************************REGISTRO */
   const registrarMedicion = async () => {
-    let totalRegistros = arrayMediciones.length;
-    let registrosEnviados = 0;
     let registrosFallidos = [];
 
     Swal.fire({
@@ -447,7 +445,7 @@ const RegistroMedicionCliente = ({ clientes }) => {
         });
 
         if (!confirmar.isConfirmed) {
-          registrosFallidos = +1;
+          registrosFallidos.push(nuevoRegistro);
           Swal.fire("INFO", "Mediciones canceladas, llenelas de nuevo", "info");
           return;
         }
@@ -476,7 +474,7 @@ const RegistroMedicionCliente = ({ clientes }) => {
         const result = await response.json();
 
         if (result.success) {
-          registrosEnviados++;
+        
           await Swal.fire({
             title: `✅ ${nuevoRegistro.prenda} guardada con éxito!`,
             icon: "success",

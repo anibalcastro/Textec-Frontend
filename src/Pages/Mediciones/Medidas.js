@@ -7,7 +7,6 @@ const Mediciones = () => {
   const [listaClientes, setListaClientes] = useState([]);
 
   const token = Cookies.get("jwtToken");
-  const role = Cookies.get("role");
 
   useEffect(() => {
     
