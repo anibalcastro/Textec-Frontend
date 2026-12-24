@@ -8,70 +8,123 @@ import "./App.css";
 
 import Login from "./Pages/Login";
 
-import Inicio from "./Pages/Dashboard";
-import Clientes from "./Pages/Clientes/Clientes";
-import RegistroCliente from "./Pages/Clientes/RegistroClientes";
-import ModificarCliente from "./Pages/Clientes/ModificarCliente";
-import DetalleCliente from "./Pages/Clientes/DetalleCliente";
 
-import Medidas from "./Pages/Mediciones/Medidas";
-import DetalleMedicion from "./Pages/Mediciones/DetalleMedicion";
+
+
+
+
+
+
+
 //import RegistroMedicion from "./Pages/Mediciones/RegistroMedicion";
-import RegistroMedicionCliente from "./Pages/Mediciones/RegistroMedicionCliente";
-import ModificarMedicion from "./Pages/Mediciones/ModificarMedicion";
-import DetalleClienteMediciones from "./Pages/Mediciones/DetalleClienteMedicion";
 
-import Empresas from "./Pages/Empresas/Empresas";
-import RegistroEmpresa from "./Pages/Empresas/RegistroEmpresa";
-import EditarEmpresa from "./Pages/Empresas/EditarEmpresa";
-import DetalleEmpresa from "./Pages/Empresas/DetalleEmpresa";
 
-import Product  from "./Pages/Productos/Products";
-import CreateProduct from "./Pages/Productos/CreateProduct";
-import ProductDetail from "./Pages/Productos/ProductDetail";
-import EditProduct from "./Pages/Productos/EditProduct";
 
-import Orders from "./Pages/OrdenPedido/Orders";
-import CreateOrder from "./Pages/OrdenPedido/CreateOrder";
-import OrderDetail from "./Pages/OrdenPedido/OrderDetail";
-import EditOrder from "./Pages/OrdenPedido/EditOrder";
 
-import Payments from "./Pages/Pagos/Payments";
-import DetailPayment from "./Pages/Pagos/DetailPayments";
 
-import Repairs from "./Pages/Reparaciones/Repair";
-import CreateRepair from "./Pages/Reparaciones/CreateRepair.jsx";
-import EditRepair from "./Pages/Reparaciones/EditRepair";
-import DetailRepair from "./Pages/Reparaciones/DetailRepair.jsx";
 
-import Supplier from "./Pages/Proveedor/Supplier";
-import CreateSupplier from "./Pages/Proveedor/CreateSupplier";
-import EditSupplier from "./Pages/Proveedor/EditSupplier";
-import SupplierDetail from "./Pages/Proveedor/SupplierDetail";
-import CreateProductSuplier from "./Pages/Proveedor/Productos/CreateProduct";
-import EditProductSuplier from "./Pages/Proveedor/Productos/EditProduct";
 
-import Inventory from "./Pages/Inventario/Inventory.jsx";
-import InputInventory from "./Pages/Inventario/InputInventory.jsx";
-import OutputInventory from "./Pages/Inventario/OutputInventory.jsx";
-import EditInventory from "./Pages/Inventario/EditInventory.jsx";
 
-import Categories from "./Pages/Categorias/Categories.jsx";
 
-import Reportes from "./Pages/Reportes/Reportes.jsx";
-import CustomerMeasurements from "./Pages/Reportes/CustomerMeasurements.jsx";
-import ReportSales from "./Pages/Reportes/ReportSales.jsx";
-import AccountsReceivable from "./Pages/Reportes/AccountsReceivable.jsx";
-import ReportInventory from "./Pages/Reportes/ReportInventory.jsx";
-import BestProductSelling from "./Pages/Reportes/BestProductSelling.jsx";
-import ReportCustomers from "./Pages/Reportes/ReportCustomers.jsx";
 
-import CreatePerson from "./Pages/Personas/CreatePerson.jsx";
 
-import Calendar from "./Pages/Calendar/Calendar.jsx";
-import AddActivity from "./Pages/Calendar/AddActivity.jsx";
 
-import NoEncotrada from "./Pages/NoEncontrada";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { lazy as TextechLazy, Suspense as TextechSuspense } from "react";
+
+const Inicio = TextechLazy(() => import("./Pages/Dashboard"));
+const Clientes = TextechLazy(() => import("./Pages/Clientes/Clientes"));
+const RegistroCliente = TextechLazy(() => import("./Pages/Clientes/RegistroClientes"));
+const ModificarCliente = TextechLazy(() => import("./Pages/Clientes/ModificarCliente"));
+const DetalleCliente = TextechLazy(() => import("./Pages/Clientes/DetalleCliente"));
+const Medidas = TextechLazy(() => import("./Pages/Mediciones/Medidas"));
+const DetalleMedicion = TextechLazy(() => import("./Pages/Mediciones/DetalleMedicion"));
+const RegistroMedicionCliente = TextechLazy(() => import("./Pages/Mediciones/RegistroMedicionCliente"));
+const ModificarMedicion = TextechLazy(() => import("./Pages/Mediciones/ModificarMedicion"));
+const DetalleClienteMediciones = TextechLazy(() => import("./Pages/Mediciones/DetalleClienteMedicion"));
+const Empresas = TextechLazy(() => import("./Pages/Empresas/Empresas"));
+const RegistroEmpresa = TextechLazy(() => import("./Pages/Empresas/RegistroEmpresa"));
+const EditarEmpresa = TextechLazy(() => import("./Pages/Empresas/EditarEmpresa"));
+const DetalleEmpresa = TextechLazy(() => import("./Pages/Empresas/DetalleEmpresa"));
+const Product = TextechLazy(() => import("./Pages/Productos/Products"));
+const CreateProduct = TextechLazy(() => import("./Pages/Productos/CreateProduct"));
+const ProductDetail = TextechLazy(() => import("./Pages/Productos/ProductDetail"));
+const EditProduct = TextechLazy(() => import("./Pages/Productos/EditProduct"));
+const Orders = TextechLazy(() => import("./Pages/OrdenPedido/Orders"));
+const CreateOrder = TextechLazy(() => import("./Pages/OrdenPedido/CreateOrder"));
+const OrderDetail = TextechLazy(() => import("./Pages/OrdenPedido/OrderDetail"));
+const EditOrder = TextechLazy(() => import("./Pages/OrdenPedido/EditOrder"));
+const Payments = TextechLazy(() => import("./Pages/Pagos/Payments"));
+const DetailPayment = TextechLazy(() => import("./Pages/Pagos/DetailPayments"));
+const Repairs = TextechLazy(() => import("./Pages/Reparaciones/Repair"));
+const CreateRepair = TextechLazy(() => import("./Pages/Reparaciones/CreateRepair.jsx"));
+const EditRepair = TextechLazy(() => import("./Pages/Reparaciones/EditRepair"));
+const DetailRepair = TextechLazy(() => import("./Pages/Reparaciones/DetailRepair.jsx"));
+const Supplier = TextechLazy(() => import("./Pages/Proveedor/Supplier"));
+const CreateSupplier = TextechLazy(() => import("./Pages/Proveedor/CreateSupplier"));
+const EditSupplier = TextechLazy(() => import("./Pages/Proveedor/EditSupplier"));
+const SupplierDetail = TextechLazy(() => import("./Pages/Proveedor/SupplierDetail"));
+const CreateProductSuplier = TextechLazy(() => import("./Pages/Proveedor/Productos/CreateProduct"));
+const EditProductSuplier = TextechLazy(() => import("./Pages/Proveedor/Productos/EditProduct"));
+const Inventory = TextechLazy(() => import("./Pages/Inventario/Inventory.jsx"));
+const InputInventory = TextechLazy(() => import("./Pages/Inventario/InputInventory.jsx"));
+const OutputInventory = TextechLazy(() => import("./Pages/Inventario/OutputInventory.jsx"));
+const EditInventory = TextechLazy(() => import("./Pages/Inventario/EditInventory.jsx"));
+const Categories = TextechLazy(() => import("./Pages/Categorias/Categories.jsx"));
+const Reportes = TextechLazy(() => import("./Pages/Reportes/Reportes.jsx"));
+const CustomerMeasurements = TextechLazy(() => import("./Pages/Reportes/CustomerMeasurements.jsx"));
+const ReportSales = TextechLazy(() => import("./Pages/Reportes/ReportSales.jsx"));
+const AccountsReceivable = TextechLazy(() => import("./Pages/Reportes/AccountsReceivable.jsx"));
+const ReportInventory = TextechLazy(() => import("./Pages/Reportes/ReportInventory.jsx"));
+const BestProductSelling = TextechLazy(() => import("./Pages/Reportes/BestProductSelling.jsx"));
+const ReportCustomers = TextechLazy(() => import("./Pages/Reportes/ReportCustomers.jsx"));
+const CreatePerson = TextechLazy(() => import("./Pages/Personas/CreatePerson.jsx"));
+const Calendar = TextechLazy(() => import("./Pages/Calendar/Calendar.jsx"));
+const AddActivity = TextechLazy(() => import("./Pages/Calendar/AddActivity.jsx"));
+const NoEncotrada = TextechLazy(() => import("./Pages/NoEncontrada"));
+
 
 //import { useEffect, useState } from "react";
 
@@ -171,71 +224,71 @@ function App() {
           
               <Sidebar >
                 <Routes>
-                  <Route exact path="/" element={<Inicio />} />
-                  <Route exact path="/inicio" element={<Inicio />} />
+                  <Route exact path="/" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><Inicio /></TextechSuspense>} />
+                  <Route exact path="/inicio" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><Inicio /></TextechSuspense>} />
                   
-                  <Route exact path="/clientes" element={<Clientes />} />
-                  <Route exact path="/clientes/registro" element={<RegistroCliente />} />
-                  <Route exact path="/clientes/editar/:userId" element={<ModificarCliente />} />
-                  <Route exact path="/clientes/:userId" element={<DetalleCliente />} />
+                  <Route exact path="/clientes" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><Clientes /></TextechSuspense>} />
+                  <Route exact path="/clientes/registro" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><RegistroCliente /></TextechSuspense>} />
+                  <Route exact path="/clientes/editar/:userId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><ModificarCliente /></TextechSuspense>} />
+                  <Route exact path="/clientes/:userId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><DetalleCliente /></TextechSuspense>} />
 
-                  <Route exact path="/empresas" element={<Empresas />} />
-                  <Route exact path="/empresas/registro" element={<RegistroEmpresa />} />
-                  <Route exact path="/empresa/editar/:idEmpresa" element={<EditarEmpresa />} />
-                  <Route exact path="/empresa/:idEmpresa" element={<DetalleEmpresa />} />
+                  <Route exact path="/empresas" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><Empresas /></TextechSuspense>} />
+                  <Route exact path="/empresas/registro" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><RegistroEmpresa /></TextechSuspense>} />
+                  <Route exact path="/empresa/editar/:idEmpresa" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><EditarEmpresa /></TextechSuspense>} />
+                  <Route exact path="/empresa/:idEmpresa" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><DetalleEmpresa /></TextechSuspense>} />
                   
-                  <Route exact path="/mediciones" element={<Medidas />} />
-                  <Route exact path="/mediciones/:idDetalle" element={<DetalleMedicion />}/>
-                  <Route exact path="/mediciones/editar/:medicionId" element={<ModificarMedicion />} />
-                  <Route exact path="/mediciones/cliente/:userId" element={<DetalleClienteMediciones />} />
-                  <Route exact path="/mediciones/registro/cliente/:userId" element={<RegistroMedicionCliente />} />
+                  <Route exact path="/mediciones" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><Medidas /></TextechSuspense>} />
+                  <Route exact path="/mediciones/:idDetalle" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><DetalleMedicion /></TextechSuspense>}/>
+                  <Route exact path="/mediciones/editar/:medicionId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><ModificarMedicion /></TextechSuspense>} />
+                  <Route exact path="/mediciones/cliente/:userId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><DetalleClienteMediciones /></TextechSuspense>} />
+                  <Route exact path="/mediciones/registro/cliente/:userId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><RegistroMedicionCliente /></TextechSuspense>} />
                   
-                  <Route exact path="/productos" element={<Product />} />
-                  <Route exact path="/productos/registro" element={<CreateProduct />} />
-                  <Route exact path="/producto/:productId" element={<ProductDetail />} />
-                  <Route exact path="/producto/editar/:productId" element={<EditProduct />} />
+                  <Route exact path="/productos" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><Product /></TextechSuspense>} />
+                  <Route exact path="/productos/registro" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><CreateProduct /></TextechSuspense>} />
+                  <Route exact path="/producto/:productId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><ProductDetail /></TextechSuspense>} />
+                  <Route exact path="/producto/editar/:productId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><EditProduct /></TextechSuspense>} />
 
-                  <Route exact path="/orden" element={<Orders />} />
-                  <Route exact path="/orden/registro" element={<CreateOrder />} />
-                  <Route exact path="/orden/:ordenId" element={<OrderDetail />} />
-                  <Route exact path="/orden/editar/:ordenId" element={<EditOrder />} />
+                  <Route exact path="/orden" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><Orders /></TextechSuspense>} />
+                  <Route exact path="/orden/registro" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><CreateOrder /></TextechSuspense>} />
+                  <Route exact path="/orden/:ordenId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><OrderDetail /></TextechSuspense>} />
+                  <Route exact path="/orden/editar/:ordenId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><EditOrder /></TextechSuspense>} />
 
-                  <Route exact path="/pagos" element={<Payments />} />
-                  <Route exact path="/:tipo/:id/pagos" element={<DetailPayment />} />
+                  <Route exact path="/pagos" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><Payments /></TextechSuspense>} />
+                  <Route exact path="/:tipo/:id/pagos" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><DetailPayment /></TextechSuspense>} />
                   
-                  <Route exact path="/reparaciones" element={<Repairs />} />
-                  <Route exact path="/reparacion/:repairId" element={<DetailRepair />} />
-                  <Route exact path="/reparaciones/registrar" element={<CreateRepair />} />
-                  <Route exact path="/reparacion/editar/:repairId" element={<EditRepair />} />
+                  <Route exact path="/reparaciones" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><Repairs /></TextechSuspense>} />
+                  <Route exact path="/reparacion/:repairId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><DetailRepair /></TextechSuspense>} />
+                  <Route exact path="/reparaciones/registrar" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><CreateRepair /></TextechSuspense>} />
+                  <Route exact path="/reparacion/editar/:repairId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><EditRepair /></TextechSuspense>} />
 
-                  <Route exact path="/proveedores" element={<Supplier />} />
-                  <Route exact path="/proveedores/registrar" element={<CreateSupplier />} /> 
-                  <Route exact path="/proveedores/:supplierId" element={<SupplierDetail />} /> 
-                  <Route exact path="/proveedor/editar/:supplierId" element={<EditSupplier />} /> 
-                  <Route exact path="/proveedor/productos/registrar/:supplierId" element={<CreateProductSuplier />} /> 
-                  <Route exact path="/proveedor/productos/editar" element={<EditProductSuplier />} /> 
+                  <Route exact path="/proveedores" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><Supplier /></TextechSuspense>} />
+                  <Route exact path="/proveedores/registrar" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><CreateSupplier /></TextechSuspense>} /> 
+                  <Route exact path="/proveedores/:supplierId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><SupplierDetail /></TextechSuspense>} /> 
+                  <Route exact path="/proveedor/editar/:supplierId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><EditSupplier /></TextechSuspense>} /> 
+                  <Route exact path="/proveedor/productos/registrar/:supplierId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><CreateProductSuplier /></TextechSuspense>} /> 
+                  <Route exact path="/proveedor/productos/editar" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><EditProductSuplier /></TextechSuspense>} /> 
 
-                  <Route exact path="/inventario" element={<Inventory />} />  
-                  <Route exact path="/inventario/entrada" element={<InputInventory />} />  
-                  <Route exact path="/inventario/salida" element={<OutputInventory />} />  
-                  <Route exact path="/inventario/editar/:inventarioId" element={<EditInventory />} />  
+                  <Route exact path="/inventario" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><Inventory /></TextechSuspense>} />  
+                  <Route exact path="/inventario/entrada" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><InputInventory /></TextechSuspense>} />  
+                  <Route exact path="/inventario/salida" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><OutputInventory /></TextechSuspense>} />  
+                  <Route exact path="/inventario/editar/:inventarioId" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><EditInventory /></TextechSuspense>} />  
                   
-                  <Route exact path="/categorias" element={<Categories />} />  
+                  <Route exact path="/categorias" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><Categories /></TextechSuspense>} />  
       
-                  <Route exact path="/reportes" element={<Reportes />} />
-                  <Route exact path="/reporte/mediciones/clientes/empresa" element={<CustomerMeasurements />} />
-                  <Route exact path="/reporte/ventas" element={<ReportSales />} />
-                  <Route exact path="/reporte/saldos_pendientes" element={<AccountsReceivable />} />
-                  <Route exact path="/reporte/inventario" element={<ReportInventory />} />
-                  <Route exact path="/reporte/producto_vendido" element={<BestProductSelling />} />
-                  <Route exact path="/reporte/clientes" element={<ReportCustomers />} />
+                  <Route exact path="/reportes" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><Reportes /></TextechSuspense>} />
+                  <Route exact path="/reporte/mediciones/clientes/empresa" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><CustomerMeasurements /></TextechSuspense>} />
+                  <Route exact path="/reporte/ventas" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><ReportSales /></TextechSuspense>} />
+                  <Route exact path="/reporte/saldos_pendientes" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><AccountsReceivable /></TextechSuspense>} />
+                  <Route exact path="/reporte/inventario" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><ReportInventory /></TextechSuspense>} />
+                  <Route exact path="/reporte/producto_vendido" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><BestProductSelling /></TextechSuspense>} />
+                  <Route exact path="/reporte/clientes" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><ReportCustomers /></TextechSuspense>} />
                   
-                  <Route exact path="/orden/:ordenId/registrar/persona" element={<CreatePerson />} /> 
+                  <Route exact path="/orden/:ordenId/registrar/persona" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><CreatePerson /></TextechSuspense>} /> 
 
-                  <Route exact path="/calendario" element={<Calendar />} />
-                  <Route exact path="/semana/actividades/:idWeek" element={<AddActivity />} />
+                  <Route exact path="/calendario" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><Calendar /></TextechSuspense>} />
+                  <Route exact path="/semana/actividades/:idWeek" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><AddActivity /></TextechSuspense>} />
 
-                  <Route exact path="*" element={<NoEncotrada />} />
+                  <Route exact path="*" element={<TextechSuspense fallback={<span role="status">Cargando…</span>}><NoEncotrada /></TextechSuspense>} />
                 </Routes>
                 </Sidebar>
                 
