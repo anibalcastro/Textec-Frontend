@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React from "react";
 import Header from "../Header/Header";
@@ -48,7 +49,7 @@ const PaymentsTable = ({ payments, orderId }) => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       (TEXTECH_API_ORIGIN + "/api/v1/pagos/anular"),
       requestOptions
     )

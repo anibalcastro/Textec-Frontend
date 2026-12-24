@@ -1,3 +1,4 @@
+import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
 import Detail from "../../components/OrderDetail/Detail";
@@ -58,7 +59,7 @@ const DetailPayment = () => {
   }, []);
 
   const validateUserPermission = () => {
-    if (role !== "Visor") {
+    if (puedeEditar(role)) {
       return true;
     }
 
@@ -96,7 +97,7 @@ const DetailPayment = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/ordenes/${id}`,
       requestOptions
     )
@@ -127,7 +128,7 @@ const DetailPayment = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/reparacion/${id}`,
       requestOptions
     )
@@ -170,7 +171,7 @@ const DetailPayment = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/pdf/pagos/${tipo}/${id}`,
       requestOptions
     )
@@ -198,7 +199,7 @@ const DetailPayment = () => {
       redirect: "follow",
     };
 
-    fetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
+    textechFetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -219,7 +220,7 @@ const DetailPayment = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/pagos/${idInvoice}`,
       requestOptions
     )
@@ -247,7 +248,7 @@ const DetailPayment = () => {
       redirect: "follow",
     };
 
-    fetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
+    textechFetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -333,7 +334,7 @@ const DetailPayment = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       (TEXTECH_API_ORIGIN + "/api/v1/pagos/registrar"),
       requestOptions
     )

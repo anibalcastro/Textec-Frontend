@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import Cookies from "js-cookie";
 import React, { useEffect, useState } from "react";
@@ -33,7 +34,7 @@ const SupplierDetail = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       (TEXTECH_API_ORIGIN + "/api/v1/proveedores"),
       requestOptions
     )
@@ -139,7 +140,7 @@ const SupplierDetail = () => {
       redirect: "follow",
     };
 
-    fetch((TEXTECH_API_ORIGIN + "/api/v1/email/notificacion"), requestOptions)
+    textechFetch((TEXTECH_API_ORIGIN + "/api/v1/email/notificacion"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         console.log(result);

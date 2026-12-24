@@ -1,3 +1,4 @@
+import { textechFetch, puedeEditar } from "../../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
@@ -21,7 +22,7 @@ const CreateProduct = () => {
   const role = Cookies.get("role");
 
   const validateRole = () => {
-    if (!role === "Admin" || !role === "Colaborador") {
+    if (!puedeEditar(role)) {
       navigate(`/proveedores/${supplierId}`);
     }
   };
@@ -59,7 +60,7 @@ const CreateProduct = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       (TEXTECH_API_ORIGIN + "/api/v1/productos/proveedores"),
       requestOptions
     )
@@ -90,7 +91,7 @@ const CreateProduct = () => {
           }
           Swal.fire("Error al crear el producto!", `${errorMessage}`, "error");
         }
-      });
+      }).catch(error => console.warn(error.message));
   };
 
   const handleInputChange = (event) => {

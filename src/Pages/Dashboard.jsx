@@ -1,3 +1,4 @@
+import { textechFetch } from "../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Logo from "../Images/Logos/Logo Textech.webp";
@@ -32,7 +33,7 @@ export default function Dashboard() {
         redirect: "follow",
       };
 
-      const response = await fetch(
+      const response = await textechFetch(
         (TEXTECH_API_ORIGIN + "/api/v1/clientes/cantidad/cantidad"),
         requestOptions
       );
@@ -52,7 +53,7 @@ export default function Dashboard() {
         redirect: "follow",
       };
 
-      const response = await fetch(
+      const response = await textechFetch(
         (TEXTECH_API_ORIGIN + "/api/v1/mediciones/cantidad/cantidad"),
         requestOptions
       );
@@ -74,7 +75,7 @@ export default function Dashboard() {
         redirect: "follow",
       };
 
-      fetch(
+      textechFetch(
         (TEXTECH_API_ORIGIN + "/api/v1/empresas/cantidad"),
         requestOptions
       )
@@ -96,7 +97,7 @@ export default function Dashboard() {
         redirect: "follow",
       };
 
-      fetch(
+      textechFetch(
         (TEXTECH_API_ORIGIN + "/api/v1/ordenes/cantidad"),
         requestOptions
       )
@@ -117,8 +118,8 @@ export default function Dashboard() {
     };
 
     consultaCantidadEmpresa();
-    consultaCantidadClientes();
-    consultaCantidadMedidas();
+    consultaCantidadClientes().catch(error => console.warn(error.message));
+    consultaCantidadMedidas().catch(error => console.warn(error.message));
     consultaCantidadPedidos();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

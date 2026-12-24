@@ -1,3 +1,4 @@
+import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
@@ -18,7 +19,7 @@ const CreateProduct = () => {
   const role = Cookies.get("role");
 
   const validateUserPermission = () => {
-    if (role !== "Visor"){
+    if (puedeEditar(role)){
       return true
     }
 
@@ -66,7 +67,7 @@ const CreateProduct = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       (TEXTECH_API_ORIGIN + "/api/v1/productos/registrar"),
       requestOptions
     )

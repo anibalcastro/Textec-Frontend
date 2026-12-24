@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
@@ -27,7 +28,7 @@ const DetalleCliente = () => {
       redirect: "follow",
     };
   
-    fetch(`${TEXTECH_API_ORIGIN}/api/v1/info/cliente/${clienteId}`, requestOptions)
+    textechFetch(`${TEXTECH_API_ORIGIN}/api/v1/info/cliente/${clienteId}`, requestOptions)
       .then((response) => {
         if (!response.ok) {
           throw new Error(`Error en la respuesta: ${response.statusText}`);
@@ -69,7 +70,7 @@ const DetalleCliente = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/clientes/eliminar/${idCliente}`,
       requestOptions
     )

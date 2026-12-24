@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 /* eslint-disable eqeqeq */
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
@@ -49,7 +50,7 @@ const DetalleClienteMediciones = () => {
 
     //console.log(`https://api.textechsolutionscr.com/apiv1/medicion/${parametro.userId}`)
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/medicion/${parametro.userId}`,
       requestOptions
     )

@@ -1,3 +1,4 @@
+import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -23,7 +24,7 @@ const ProductDetail = () => {
   }, []);
 
   const validateUserPermission = () => {
-    if (role !== "Visor"){
+    if (puedeEditar(role)){
       return true
     }
 
@@ -64,7 +65,7 @@ const ProductDetail = () => {
       redirect: "follow",
     }
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/producto/detalle/${id_producto}`,
       requestOptions
     )
@@ -98,7 +99,7 @@ const ProductDetail = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/productos/eliminar/${productId}`,
       requestOptions
     )

@@ -1,3 +1,4 @@
+import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
@@ -19,7 +20,7 @@ const CreateSupplier = () => {
   }, []);
 
   const validateRole = () => {
-    if (!role === "Admin" || !role === "Colaborador") {
+    if (!puedeEditar(role)) {
       Swal.fire(
         "Acceso denegado",
         "Esta sección está restringida para su rol",
@@ -57,7 +58,7 @@ const CreateSupplier = () => {
       redirect: 'follow'
     };
     
-    fetch(
+    textechFetch(
       (TEXTECH_API_ORIGIN + "/api/v1/proveedores/registrar"),
       requestOptions
     )

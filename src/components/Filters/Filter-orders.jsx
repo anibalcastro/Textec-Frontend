@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -27,7 +28,7 @@ const FilterOrders = ({ datos, showMonto }) => {
         redirect: "follow",
       };
 
-      fetch(
+      textechFetch(
         (TEXTECH_API_ORIGIN + "/api/v1/empresas"),
         requestOptions
       )

@@ -1,3 +1,4 @@
+import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Header from "../Header/Header";
@@ -68,7 +69,7 @@ const Detail = ({
     let identity_order = Number(ordenId);
     console.log(identity_order)
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/orders/${identity_order}/files`,
       requestOptions
     )
@@ -112,7 +113,7 @@ const Detail = ({
       idOrden = ordenId;
     }
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/personas/orden/${idOrden}`,
       requestOptions
     )
@@ -150,7 +151,7 @@ const Detail = ({
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/personas/modificar/estado/${itemId}`,
       requestOptions
     )
@@ -196,7 +197,7 @@ const Detail = ({
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/personas/taller/modificar/estado/${itemId}`,
       requestOptions
     )
@@ -252,7 +253,7 @@ const Detail = ({
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/orden/pizarra/${order.id}`,
       requestOptions
     )
@@ -289,7 +290,7 @@ const Detail = ({
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/orden/tela/${order.id}`,
       requestOptions
     )
@@ -358,7 +359,7 @@ const Detail = ({
 
   /**Function to validate role is diferent that visor */
   const validateRole = () => {
-    if (role !== "Visor") {
+    if (puedeEditar(role)) {
       return true;
     }
 
@@ -380,7 +381,7 @@ const Detail = ({
           redirect: "follow",
         };
 
-        fetch(
+        textechFetch(
           `${TEXTECH_API_ORIGIN}/api/v1/files/delete/${file_path}`,
           requestOptions
         )
@@ -424,7 +425,7 @@ const Detail = ({
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/entregado/orden/modificar/estado/${detailId}`,
       requestOptions
     )
@@ -709,7 +710,7 @@ const Detail = ({
                       <td>{item.cantidad}</td>
 
                       {/* Manejo de la casilla de verificación para 'taller' */}
-                      {role !== "Visor" && (
+                      {puedeEditar(role) && (
                         <td>
                           <label>
                             <input
@@ -726,7 +727,7 @@ const Detail = ({
                       )}
 
                       {/* Manejo de la casilla de verificación para 'entregado' */}
-                      {role !== "Visor" && (
+                      {puedeEditar(role) && (
                         <td>
                           <label>
                             <input
@@ -771,12 +772,12 @@ const Detail = ({
                     </Link>
                   </td>
                   <td>
-                    <button
+                    {role === "Admin" && (<button
                       className="btn-eliminar"
                       onClick={() => deleteFile(item.nombreArchivo)}
                     >
                       Eliminar
-                    </button>
+                    </button>)}
                   </td>
                 </tr>
               ))}

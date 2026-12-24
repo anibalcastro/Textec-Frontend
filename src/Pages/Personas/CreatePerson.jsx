@@ -1,3 +1,4 @@
+import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -29,7 +30,7 @@ const CreatePerson = () => {
     }, []);
 
     const validateUserPermission = () => {
-        if (role !== "Visor") {
+        if (puedeEditar(role)) {
             return true;
         }
 
@@ -115,7 +116,7 @@ const CreatePerson = () => {
             redirect: "follow",
         };
 
-        fetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
+        textechFetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
             .then((response) => response.json())
             .then((result) => {
                 if (result.hasOwnProperty("data")) {
@@ -140,7 +141,7 @@ const CreatePerson = () => {
             redirect: "follow",
         };
 
-        fetch(
+        textechFetch(
             (TEXTECH_API_ORIGIN + "/api/v1/personas/crear"),
             requestOptions
         )

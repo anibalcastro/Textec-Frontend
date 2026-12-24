@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -27,7 +28,7 @@ const Clientes = () => {
           redirect: "follow",
         };
 
-        const response = await fetch(
+        const response = await textechFetch(
           (TEXTECH_API_ORIGIN + "/api/v1/clientes"),
           requestOptions
         );

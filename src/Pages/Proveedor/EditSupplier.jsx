@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header/Header";
@@ -46,7 +47,7 @@ const EditSupplier = () => {
       redirect: "follow",
     };
 
-    fetch(`${TEXTECH_API_ORIGIN}/api/v1/proveedor/${supplierId}` , requestOptions)
+    textechFetch(`${TEXTECH_API_ORIGIN}/api/v1/proveedor/${supplierId}` , requestOptions)
       .then((response) => response.json())
       .then((result) => {
         

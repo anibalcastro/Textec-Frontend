@@ -1,3 +1,4 @@
+import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -25,7 +26,7 @@ const RegistroCliente = () => {
   }, []);
 
   const validateUserPermission = () => {
-    if (role !== "Visor"){
+    if (puedeEditar(role)){
       return true
     }
 
@@ -67,7 +68,7 @@ const RegistroCliente = () => {
         redirect: "follow",
       };
     
-      fetch((TEXTECH_API_ORIGIN + "/api/v1/clientes"), requestOptions)
+      textechFetch((TEXTECH_API_ORIGIN + "/api/v1/clientes"), requestOptions)
         .then((response) => response.json())
         .then((result) => {
           if (result.hasOwnProperty("data")) {
@@ -160,7 +161,7 @@ const RegistroCliente = () => {
         redirect: "follow",
       };
   
-      fetch(
+      textechFetch(
         (TEXTECH_API_ORIGIN + "/api/v1/clientes/registrar"),
         requestOptions
       )
@@ -221,7 +222,7 @@ const RegistroCliente = () => {
       redirect: "follow",
     };
 
-    fetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
+    textechFetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {

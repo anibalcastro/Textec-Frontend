@@ -1,3 +1,4 @@
+import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header/Header";
@@ -45,7 +46,7 @@ const OutputInventory = () => {
 
   //Valida permisos de usuario
   const validateUserPermission = () => {
-    if (role !== "Visor") {
+    if (puedeEditar(role)) {
       return true;
     }
 
@@ -80,7 +81,7 @@ const OutputInventory = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       (TEXTECH_API_ORIGIN + "/api/v1/categorias"),
       requestOptions
     )
@@ -105,7 +106,7 @@ const OutputInventory = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       (TEXTECH_API_ORIGIN + "/api/v1/proveedores/info"),
       requestOptions
     )
@@ -130,7 +131,7 @@ const OutputInventory = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       (TEXTECH_API_ORIGIN + "/api/v1/inventario"),
       requestOptions
     )
@@ -242,7 +243,7 @@ const OutputInventory = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       (TEXTECH_API_ORIGIN + "/api/v1/inventario/registrar/salida"),
       requestOptions
     )

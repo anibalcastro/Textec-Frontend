@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header/Header";
@@ -49,7 +50,7 @@ const WeeklySection = ({ week, dates, activities, weekId }) => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/modificar/estado/trabajo/${id}`,
       requestOptions
     )
@@ -172,7 +173,7 @@ const App = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       (TEXTECH_API_ORIGIN + "/api/v1/semanas/ordenes"),
       requestOptions
     )
@@ -191,7 +192,7 @@ const App = () => {
       redirect: "follow",
     };
 
-    fetch((TEXTECH_API_ORIGIN + "/api/v1/semana"), requestOptions)
+    textechFetch((TEXTECH_API_ORIGIN + "/api/v1/semana"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         const { data } = result;

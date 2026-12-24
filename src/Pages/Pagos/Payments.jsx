@@ -1,3 +1,4 @@
+import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, {useEffect, useState} from "react";
 import Header from '../../components/Header/Header';
@@ -28,7 +29,7 @@ const Payments = () => {
         redirect: "follow",
       };
     
-      fetch((TEXTECH_API_ORIGIN + "/api/v1/facturas"), requestOptions)
+      textechFetch((TEXTECH_API_ORIGIN + "/api/v1/facturas"), requestOptions)
         .then((response) => response.json())
         .then((result) => {
           if (result.hasOwnProperty("data")) {
@@ -51,7 +52,7 @@ const Payments = () => {
   
 
   const validateUserPermission = () => {
-    if (role !== "Visor"){
+    if (puedeEditar(role)){
       return true
     }
 
@@ -78,7 +79,7 @@ const Payments = () => {
   }
 
   const validateRole = () => {
-    if (!role === "Admin" || !role === "Colaborador") {
+    if (!puedeEditar(role)) {
       navigate("/inicio");
     }
   }

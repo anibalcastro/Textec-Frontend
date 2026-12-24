@@ -1,3 +1,4 @@
+import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import Cookies from "js-cookie";
 import React, { useEffect, useState } from "react";
@@ -25,7 +26,7 @@ const Inventory = () => {
         redirect: "follow",
       };
 
-      fetch(
+      textechFetch(
         (TEXTECH_API_ORIGIN + "/api/v1/inventario/info"),
         requestOptions
       )
@@ -48,7 +49,7 @@ const Inventory = () => {
 
   //Validate role
   const validateUserPermission = () => {
-    if (role !== "Visor") {
+    if (puedeEditar(role)) {
       return true;
     }
 
@@ -131,7 +132,7 @@ const Inventory = () => {
       redirect: "follow",
     };
 
-    fetch((TEXTECH_API_ORIGIN + "/api/v1/email/notificacion"), requestOptions)
+    textechFetch((TEXTECH_API_ORIGIN + "/api/v1/email/notificacion"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         console.log(result);
@@ -166,7 +167,7 @@ const Inventory = () => {
         redirect: 'follow'
       };
 
-      fetch(`${TEXTECH_API_ORIGIN}/api/v1/reporte-inventario`, requestOptions)
+      textechFetch(`${TEXTECH_API_ORIGIN}/api/v1/reporte-inventario`, requestOptions)
         .then(response => response.json())
         .then(result => {
           console.log(result);

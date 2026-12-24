@@ -7,7 +7,7 @@ const url = new URL(value);
 if (url.username || url.password || url.search || url.hash ||
     !/^\/(?:api(?:\/v1)?\/?)?$/.test(url.pathname) ||
     (production ? url.origin !== remote :
-      ![local, 'http://localhost:8000'].includes(url.origin))) {
+      ![local, 'http://localhost:8000', 'http://127.0.0.1:8001', 'http://localhost:8001'].includes(url.origin))) {
   throw new Error('Revisá VITE_API_BASE_URL. Usá el origen de Textech correspondiente al entorno.');
 }
 export const TEXTECH_API_ORIGIN = url.origin;

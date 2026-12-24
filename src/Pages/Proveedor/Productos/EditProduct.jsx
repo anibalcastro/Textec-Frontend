@@ -1,3 +1,4 @@
+import { textechFetch } from "../../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../../textechApiOrigin.js";
 import Cookies from "js-cookie";
 import React, { useEffect, useState } from "react";
@@ -46,7 +47,7 @@ const EditProduct = () => {
             redirect: "follow",
         };
 
-        fetch(`${TEXTECH_API_ORIGIN}/api/v1/producto/${editProduct.id}/proveedores`, requestOptions)
+        textechFetch(`${TEXTECH_API_ORIGIN}/api/v1/producto/${editProduct.id}/proveedores`, requestOptions)
             .then((response) => response.json())
             .then((result) => {
                 const { status, error } = result;

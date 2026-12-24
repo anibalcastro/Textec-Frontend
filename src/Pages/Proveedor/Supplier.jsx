@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, {useEffect, useState} from 'react';
 import {Link} from "react-router-dom";
@@ -22,7 +23,7 @@ const Supplier = () => {
                 redirect: 'follow'
             };
 
-            fetch((TEXTECH_API_ORIGIN + "/api/v1/proveedores"), requestOptions)
+            textechFetch((TEXTECH_API_ORIGIN + "/api/v1/proveedores"), requestOptions)
                 .then(response => response.json())
                 .then(result => {
                     if (result.hasOwnProperty("data")) {

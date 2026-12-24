@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState } from "react";
 import Swal from "sweetalert2";
@@ -51,7 +52,7 @@ const TableCategories = ({ datos, token }) => {
         redirect: 'follow'
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/categorias/eliminar/${id}`,
       requestOptions
     )

@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Logo from "../../Images/Logos/Icono (1).webp";
@@ -58,7 +59,7 @@ const DetalleMedicion = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/cliente/medicion/${idDetalle}`,
       requestOptions
     )
@@ -98,7 +99,7 @@ const DetalleMedicion = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/cliente/${idCliente}`,
       requestOptions
     )
@@ -130,7 +131,7 @@ const DetalleMedicion = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/mediciones/eliminar/${idDetalle}`,
       requestOptions
     )

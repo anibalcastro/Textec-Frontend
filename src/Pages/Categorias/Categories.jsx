@@ -1,3 +1,4 @@
+import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import Cookies from "js-cookie";
 import React, { useEffect, useState } from "react";
@@ -26,7 +27,7 @@ const Categories = () => {
                 redirect: 'follow'
             };
 
-            fetch((TEXTECH_API_ORIGIN + "/api/v1/categorias"), requestOptions)
+            textechFetch((TEXTECH_API_ORIGIN + "/api/v1/categorias"), requestOptions)
                 .then(response => response.json())
                 .then(result => {
                     if (result.hasOwnProperty("data")) {
@@ -46,7 +47,7 @@ const Categories = () => {
 
     //Validate role
     const validateUserPermission = () => {
-        if (role !== "Visor") {
+        if (puedeEditar(role)) {
             return true;
         }
 
@@ -117,7 +118,7 @@ const Categories = () => {
             redirect: 'follow'
         };
 
-        fetch((TEXTECH_API_ORIGIN + "/api/v1/categoria/registrar"), requestOptions)
+        textechFetch((TEXTECH_API_ORIGIN + "/api/v1/categoria/registrar"), requestOptions)
             .then(response => response.json())
             .then(result => {
                 const { status, error } = result;

@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -47,7 +48,7 @@ const OrderDetail = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/ordenes/${ordenId}`,
       requestOptions
     )
@@ -79,7 +80,7 @@ const OrderDetail = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/ordenes/anular/${orderId}`,
       requestOptions
     )
@@ -160,7 +161,7 @@ const OrderDetail = () => {
         redirect: "follow",
       };
 
-      fetch(
+      textechFetch(
         `${TEXTECH_API_ORIGIN}/api/v1/ordenes/editar/estado/${order.id}`,
         requestOptions
       )
@@ -212,7 +213,7 @@ const OrderDetail = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/pdf/orden_pedido/${ordenId}`,
       requestOptions
     )
@@ -240,7 +241,7 @@ const OrderDetail = () => {
       redirect: "follow",
     };
 
-    fetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
+    textechFetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -265,7 +266,7 @@ const OrderDetail = () => {
       redirect: "follow",
     };
 
-    fetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
+    textechFetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -361,7 +362,7 @@ const OrderDetail = () => {
         formData.append("file", archivo);
 
         // Realizar la solicitud de API con fetch
-        fetch((TEXTECH_API_ORIGIN + "/api/v1/files/upload-file"), {
+        textechFetch((TEXTECH_API_ORIGIN + "/api/v1/files/upload-file"), {
           method: "POST",
           headers: myHeaders,
           body: formData,

@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header/Header";
@@ -54,7 +55,7 @@ const ReportInventory = () => {
       redirect: "follow",
     };
 
-    fetch((TEXTECH_API_ORIGIN + "/api/v1/vista/inventario"), requestOptions)
+    textechFetch((TEXTECH_API_ORIGIN + "/api/v1/vista/inventario"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -86,7 +87,7 @@ const ReportInventory = () => {
         redirect: 'follow'
       };
 
-      fetch(`${TEXTECH_API_ORIGIN}/api/v1/reporte-inventario`, requestOptions)
+      textechFetch(`${TEXTECH_API_ORIGIN}/api/v1/reporte-inventario`, requestOptions)
         .then(response => response.json())
         .then(result => {
           const download_url = decodeURIComponent(result.download_url);

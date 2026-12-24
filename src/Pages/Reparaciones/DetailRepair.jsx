@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -45,7 +46,7 @@ const RepairDetail = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/reparacion/${repairId}`,
       requestOptions
     )
@@ -74,7 +75,7 @@ const RepairDetail = () => {
       redirect: "follow",
     };
 
-    fetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
+    textechFetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -99,7 +100,7 @@ const RepairDetail = () => {
       redirect: "follow",
     };
 
-    fetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
+    textechFetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -185,7 +186,7 @@ const RepairDetail = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/reparacion/anular/${repairId}`,
       requestOptions
     )
@@ -266,7 +267,7 @@ const RepairDetail = () => {
         redirect: "follow",
       };
 
-      fetch(
+      textechFetch(
         `${TEXTECH_API_ORIGIN}/api/v1/reparacion/estado/editar/${repairId}`,
         requestOptions
       )
@@ -320,7 +321,7 @@ const RepairDetail = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/pdf/reparacion/${repairId}`,
       requestOptions
     )

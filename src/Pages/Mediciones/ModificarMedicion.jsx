@@ -1,3 +1,4 @@
+import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Logo from "../../Images/Logos/Icono (1).webp";
@@ -42,7 +43,7 @@ const ModificarMedicion = () => {
   }, []);
 
   const validateUserPermission = () => {
-    if (role !== "Visor") {
+    if (puedeEditar(role)) {
       return true;
     }
 
@@ -157,7 +158,7 @@ const ModificarMedicion = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/mediciones/editar/${idMedicion}`,
       requestOptions
     )
@@ -208,7 +209,7 @@ const ModificarMedicion = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/cliente/${idCliente}`,
       requestOptions
     )
@@ -242,7 +243,7 @@ const ModificarMedicion = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/cliente/medicion/${idDetalle}`,
       requestOptions
     )

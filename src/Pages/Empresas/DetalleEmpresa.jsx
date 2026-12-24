@@ -1,3 +1,4 @@
+import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -40,7 +41,7 @@ const DetalleEmpresa = () => {
       redirect: "follow",
     }
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/empresa/detalle/${empresaId}`,
       requestOptions
     )
@@ -84,7 +85,7 @@ const DetalleEmpresa = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/empresas/eliminar/${empresaId}`,
       requestOptions
     )

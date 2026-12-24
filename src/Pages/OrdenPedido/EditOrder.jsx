@@ -1,3 +1,4 @@
+import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
 import Header from "../../components/Header/Header";
@@ -63,7 +64,7 @@ const EditOrder = () => {
   }, []);
 
   const validateUserPermission = () => {
-    if (role !== "Visor") {
+    if (puedeEditar(role)) {
       return true;
     }
 
@@ -96,7 +97,7 @@ const EditOrder = () => {
       redirect: "follow",
     };
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/ordenes/${ordenId}`,
       requestOptions
     )
@@ -146,7 +147,7 @@ const EditOrder = () => {
       idOrden = ordenId;
     }
 
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/personas/orden/${idOrden}`,
       requestOptions
     )
@@ -252,7 +253,7 @@ const EditOrder = () => {
       redirect: "follow",
     };
 
-    fetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
+    textechFetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -349,7 +350,7 @@ const EditOrder = () => {
       redirect: "follow",
     };
   
-    fetch(
+    textechFetch(
       `${TEXTECH_API_ORIGIN}/api/v1/ordenes/editar/${ordenId}`,
       requestOptions
     )
@@ -402,7 +403,7 @@ const EditOrder = () => {
       redirect: "follow",
     };
 
-    fetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
+    textechFetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
