@@ -497,7 +497,6 @@ const OutputInventory = () => {
                 <td>{returnNameCategory(item.id_categoria)}</td>
                 <td>{returnNameSupplier(item.id_proveedor)}</td>
                 <td>
-                  {" "}
                   <button
                     className="btn-eliminar"
                     onClick={() => deleteItemInventory(item.id)}

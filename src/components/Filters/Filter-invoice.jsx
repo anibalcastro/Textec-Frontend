@@ -169,7 +169,6 @@ const FilterOrders = ({ datos, showMonto }) => {
         />
 
         <div className="d-flex align-items-center">
-          {" "}
           {/* Añade la clase 'align-items-center' para centrar verticalmente */}
           <label>Buscar por: </label>
           <select className="sc-filter" onChange={handleInputFilterSelect}>

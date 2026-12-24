@@ -640,11 +640,12 @@ const Detail = ({
             <th>Descripción</th>
             <th>Cantidad</th>
             {showAmount ? (
-              <>
-                <th>Precio unitario</th> <th>Precio total</th>{" "}
-                <th>Entregado</th>
-              </>
-            ) : null}
+  <>
+    <th>Precio unitario</th>
+    <th>Precio total</th>
+    <th>Entregado</th>
+  </>
+) : null}
           </tr>
         </thead>
 
@@ -656,7 +657,6 @@ const Detail = ({
                 <td>{item.cantidad}</td>
                 {showAmount ? (
                   <>
-                    {" "}
                     <td>
                       {formatCurrencyCRC.format(item.subtotal / item.cantidad)}
                     </td>
