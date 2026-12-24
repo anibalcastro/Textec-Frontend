@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Cookies from "js-cookie";
@@ -57,7 +58,7 @@ const CreateSupplier = () => {
     };
     
     fetch(
-      "https://api.textechsolutionscr.com/api/v1/proveedores/registrar",
+      (TEXTECH_API_ORIGIN + "/api/v1/proveedores/registrar"),
       requestOptions
     )
       .then((response) => response.json())

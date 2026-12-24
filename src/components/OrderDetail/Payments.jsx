@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React from "react";
 import Header from "../Header/Header";
 import Cookies from "js-cookie";
@@ -48,7 +49,7 @@ const PaymentsTable = ({ payments, orderId }) => {
     };
 
     fetch(
-      "https://api.textechsolutionscr.com/api/v1/pagos/anular",
+      (TEXTECH_API_ORIGIN + "/api/v1/pagos/anular"),
       requestOptions
     )
       .then((response) => response.json())

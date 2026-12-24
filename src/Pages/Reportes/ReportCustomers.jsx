@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header/Header";
 import Swal from "sweetalert2";
@@ -52,7 +53,7 @@ const ReportCustomers = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/vista/clientes", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/vista/clientes"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -83,7 +84,7 @@ const ReportCustomers = () => {
         redirect: 'follow'
       };
 
-      fetch(`https://api.textechsolutionscr.com/api/v1/reporte-clientes`, requestOptions)
+      fetch(`${TEXTECH_API_ORIGIN}/api/v1/reporte-clientes`, requestOptions)
         .then(response => response.json())
         .then(result => {
           const download_url = decodeURIComponent(result.download_url);

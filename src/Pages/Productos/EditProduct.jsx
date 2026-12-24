@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import Cookies from "js-cookie";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
@@ -66,7 +67,7 @@ const EditProduct = () => {
         }
     
         fetch(
-          `https://api.textechsolutionscr.com/api/v1/producto/detalle/${id_producto}`,
+          `${TEXTECH_API_ORIGIN}/api/v1/producto/detalle/${id_producto}`,
           requestOptions
         )
           .then((response) => {
@@ -102,7 +103,7 @@ const EditProduct = () => {
             redirect: "follow",
         };
 
-        fetch(`https://api.textechsolutionscr.com/api/v1/productos/editar/${productId}`, requestOptions)
+        fetch(`${TEXTECH_API_ORIGIN}/api/v1/productos/editar/${productId}`, requestOptions)
             .then((response) => response.json())
             .then((result) => {
                 const { status, error } = result;

@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header/Header";
 import Cookies from "js-cookie";
@@ -80,7 +81,7 @@ const OutputInventory = () => {
     };
 
     fetch(
-      "https://api.textechsolutionscr.com/api/v1/categorias",
+      (TEXTECH_API_ORIGIN + "/api/v1/categorias"),
       requestOptions
     )
       .then((response) => response.json())
@@ -105,7 +106,7 @@ const OutputInventory = () => {
     };
 
     fetch(
-      "https://api.textechsolutionscr.com/api/v1/proveedores/info",
+      (TEXTECH_API_ORIGIN + "/api/v1/proveedores/info"),
       requestOptions
     )
       .then((response) => response.json())
@@ -130,7 +131,7 @@ const OutputInventory = () => {
     };
 
     fetch(
-      "https://api.textechsolutionscr.com/api/v1/inventario",
+      (TEXTECH_API_ORIGIN + "/api/v1/inventario"),
       requestOptions
     )
       .then((response) => response.json())
@@ -242,7 +243,7 @@ const OutputInventory = () => {
     };
 
     fetch(
-      "https://api.textechsolutionscr.com/api/v1/inventario/registrar/salida",
+      (TEXTECH_API_ORIGIN + "/api/v1/inventario/registrar/salida"),
       requestOptions
     )
       .then((response) => response.json())

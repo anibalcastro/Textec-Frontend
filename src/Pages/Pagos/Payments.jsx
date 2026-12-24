@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, {useEffect, useState} from "react";
 import Header from '../../components/Header/Header';
 import FilterInvoice from "../../components/Filters/Filter-invoice";
@@ -27,7 +28,7 @@ const Payments = () => {
         redirect: "follow",
       };
     
-      fetch("https://api.textechsolutionscr.com/api/v1/facturas", requestOptions)
+      fetch((TEXTECH_API_ORIGIN + "/api/v1/facturas"), requestOptions)
         .then((response) => response.json())
         .then((result) => {
           if (result.hasOwnProperty("data")) {

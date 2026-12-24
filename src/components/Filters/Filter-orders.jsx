@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Swal from "sweetalert2";
@@ -27,7 +28,7 @@ const FilterOrders = ({ datos, showMonto }) => {
       };
 
       fetch(
-        "https://api.textechsolutionscr.com/api/v1/empresas",
+        (TEXTECH_API_ORIGIN + "/api/v1/empresas"),
         requestOptions
       )
         .then((response) => response.json())

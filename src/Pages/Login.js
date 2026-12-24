@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../textechApiOrigin.js";
 import React, { useState } from "react";
 import Cookies from "js-cookie";
 import { useNavigate } from 'react-router-dom';
@@ -39,7 +40,7 @@ const Login = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/login", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/login"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         // console.log(result);

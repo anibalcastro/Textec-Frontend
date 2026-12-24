@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import Logo from '../../Images/Logos/Icono (1).webp'
@@ -60,7 +61,7 @@ const ModificarCliente = () => {
           redirect: "follow",
         };
       
-        fetch(`https://api.textechsolutionscr.com/api/v1/info/cliente/${clienteId}`, requestOptions)
+        fetch(`${TEXTECH_API_ORIGIN}/api/v1/info/cliente/${clienteId}`, requestOptions)
           .then((response) => {
             if (!response.ok) {
               throw new Error(`Error en la respuesta: ${response.statusText}`);
@@ -125,7 +126,7 @@ const ModificarCliente = () => {
       redirect: 'follow'
     };
 
-    fetch(`https://api.textechsolutionscr.com/api/v1/clientes/editar/${userId}`, requestOptions)
+    fetch(`${TEXTECH_API_ORIGIN}/api/v1/clientes/editar/${userId}`, requestOptions)
       .then(response => response.json())
       .then(result => {
         console.log(result);
@@ -188,7 +189,7 @@ const ModificarCliente = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/empresas", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {

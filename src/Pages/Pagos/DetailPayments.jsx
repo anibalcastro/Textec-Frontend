@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
 import Detail from "../../components/OrderDetail/Detail";
 import Cookies from "js-cookie";
@@ -96,7 +97,7 @@ const DetailPayment = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/ordenes/${id}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/ordenes/${id}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -127,7 +128,7 @@ const DetailPayment = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/reparacion/${id}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/reparacion/${id}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -170,7 +171,7 @@ const DetailPayment = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/pdf/pagos/${tipo}/${id}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/pdf/pagos/${tipo}/${id}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -197,7 +198,7 @@ const DetailPayment = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/productos", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -219,7 +220,7 @@ const DetailPayment = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/pagos/${idInvoice}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/pagos/${idInvoice}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -246,7 +247,7 @@ const DetailPayment = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/empresas", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -333,7 +334,7 @@ const DetailPayment = () => {
     };
 
     fetch(
-      "https://api.textechsolutionscr.com/api/v1/pagos/registrar",
+      (TEXTECH_API_ORIGIN + "/api/v1/pagos/registrar"),
       requestOptions
     )
       .then((response) => response.json())

@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Cookies from "js-cookie";
@@ -45,7 +46,7 @@ const RepairDetail = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/reparacion/${repairId}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/reparacion/${repairId}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -73,7 +74,7 @@ const RepairDetail = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/productos", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -98,7 +99,7 @@ const RepairDetail = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/empresas", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -185,7 +186,7 @@ const RepairDetail = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/reparacion/anular/${repairId}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/reparacion/anular/${repairId}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -266,7 +267,7 @@ const RepairDetail = () => {
       };
 
       fetch(
-        `https://api.textechsolutionscr.com/api/v1/reparacion/estado/editar/${repairId}`,
+        `${TEXTECH_API_ORIGIN}/api/v1/reparacion/estado/editar/${repairId}`,
         requestOptions
       )
         .then((response) => response.json())
@@ -320,7 +321,7 @@ const RepairDetail = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/pdf/reparacion/${repairId}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/pdf/reparacion/${repairId}`,
       requestOptions
     )
       .then((response) => response.json())

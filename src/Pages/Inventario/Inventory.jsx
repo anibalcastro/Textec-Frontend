@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import Cookies from "js-cookie";
 import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
@@ -25,7 +26,7 @@ const Inventory = () => {
       };
 
       fetch(
-        "https://api.textechsolutionscr.com/api/v1/inventario/info",
+        (TEXTECH_API_ORIGIN + "/api/v1/inventario/info"),
         requestOptions
       )
         .then((response) => response.json())
@@ -94,7 +95,7 @@ const Inventory = () => {
       reverseButtons: true,
     }).then((result) => {
       
-      const mensaje = 'Estimado administrador, espero que este mensaje le encuentre bien. Adjunto link: https://api.textechsolutionscr.com/storage/reportes/Inventario.pdf, para que pueda observar el inventario actualizado. Quedo a la espera de su pronta respuesta. ¡Gracias!';
+      const mensaje = "Estimado administrador, espero que este mensaje le encuentre bien. Adjunto link: " + TEXTECH_API_ORIGIN + "/storage/reportes/Inventario.pdf, para que pueda observar el inventario actualizado. Quedo a la espera de su pronta respuesta. ¡Gracias!";
 
       if (result.isConfirmed) {
         // Acción si el usuario elige WhatsApp
@@ -130,7 +131,7 @@ const Inventory = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/email/notificacion", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/email/notificacion"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         console.log(result);
@@ -165,7 +166,7 @@ const Inventory = () => {
         redirect: 'follow'
       };
 
-      fetch(`https://api.textechsolutionscr.com/api/v1/reporte-inventario`, requestOptions)
+      fetch(`${TEXTECH_API_ORIGIN}/api/v1/reporte-inventario`, requestOptions)
         .then(response => response.json())
         .then(result => {
           console.log(result);

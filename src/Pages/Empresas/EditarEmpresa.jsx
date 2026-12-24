@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Cookies from "js-cookie";
@@ -64,7 +65,7 @@ const EditarEmpresa = () => {
         redirect: 'follow'
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/empresas", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
         .then(response => response.json())
         .then(result => {
             if (result.hasOwnProperty("data")) {
@@ -93,7 +94,7 @@ const EditarEmpresa = () => {
     }
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/empresa/detalle/${empresaId}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/empresa/detalle/${empresaId}`,
       requestOptions
     )
       .then((response) => {
@@ -186,7 +187,7 @@ const EditarEmpresa = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/empresas/editar/${idEmpresa}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/empresas/editar/${idEmpresa}`,
       requestOptions
     )
       .then((response) => response.json())

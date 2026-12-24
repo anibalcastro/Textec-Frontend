@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Cookies from "js-cookie";
 
@@ -22,7 +23,7 @@ const Mediciones = () => {
         };
 
         const response = await fetch(
-          "https://api.textechsolutionscr.com/api/v1/clientes",
+          (TEXTECH_API_ORIGIN + "/api/v1/clientes"),
           requestOptions
         );
         const result = await response.json();

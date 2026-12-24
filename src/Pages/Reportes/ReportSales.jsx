@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header/Header";
 import LineChart from "../../components/Graphics/LineChart";
@@ -58,7 +59,7 @@ const ReportSales = () => {
     };
 
     fetch(
-      "https://api.textechsolutionscr.com/api/v1/vista/ventas",
+      (TEXTECH_API_ORIGIN + "/api/v1/vista/ventas"),
       requestOptions
     )
       .then((response) => response.json())
@@ -189,7 +190,7 @@ const ReportSales = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/pdf/ventas`,
+      `${TEXTECH_API_ORIGIN}/api/v1/pdf/ventas`,
       requestOptions
     )
       .then((response) => response.json())

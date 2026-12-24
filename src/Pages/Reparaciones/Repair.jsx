@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, {useEffect, useState} from 'react';
 import {Link} from "react-router-dom";
 import Cookies from "js-cookie";
@@ -22,7 +23,7 @@ const Repairs = () => {
             redirect: 'follow'
             };
 
-            fetch("https://api.textechsolutionscr.com/api/v1/reparaciones", requestOptions)
+            fetch((TEXTECH_API_ORIGIN + "/api/v1/reparaciones"), requestOptions)
             .then(response => response.json())
             .then(result => {
                 if(result.hasOwnProperty("reparaciones")) {

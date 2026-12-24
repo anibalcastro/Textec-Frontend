@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Logo from "../../Images/Logos/Icono (1).webp";
 import { useParams, Link, useNavigate } from "react-router-dom";
@@ -58,7 +59,7 @@ const DetalleMedicion = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/cliente/medicion/${idDetalle}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/cliente/medicion/${idDetalle}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -98,7 +99,7 @@ const DetalleMedicion = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/cliente/${idCliente}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/cliente/${idCliente}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -130,7 +131,7 @@ const DetalleMedicion = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/mediciones/eliminar/${idDetalle}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/mediciones/eliminar/${idDetalle}`,
       requestOptions
     )
       .then((response) => response.json())

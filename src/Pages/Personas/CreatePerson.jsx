@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Cookies from "js-cookie";
@@ -114,7 +115,7 @@ const CreatePerson = () => {
             redirect: "follow",
         };
 
-        fetch("https://api.textechsolutionscr.com/api/v1/productos", requestOptions)
+        fetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
             .then((response) => response.json())
             .then((result) => {
                 if (result.hasOwnProperty("data")) {
@@ -140,7 +141,7 @@ const CreatePerson = () => {
         };
 
         fetch(
-            "https://api.textechsolutionscr.com/api/v1/personas/crear",
+            (TEXTECH_API_ORIGIN + "/api/v1/personas/crear"),
             requestOptions
         )
             .then((response) => response.json())

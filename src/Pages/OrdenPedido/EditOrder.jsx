@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
 import Header from "../../components/Header/Header";
 import Cookies from "js-cookie";
@@ -96,7 +97,7 @@ const EditOrder = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/ordenes/${ordenId}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/ordenes/${ordenId}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -146,7 +147,7 @@ const EditOrder = () => {
     }
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/personas/orden/${idOrden}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/personas/orden/${idOrden}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -251,7 +252,7 @@ const EditOrder = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/productos", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -349,7 +350,7 @@ const EditOrder = () => {
     };
   
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/ordenes/editar/${ordenId}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/ordenes/editar/${ordenId}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -401,7 +402,7 @@ const EditOrder = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/empresas", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {

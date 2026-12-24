@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header/Header";
 import { useParams, useNavigate } from "react-router-dom";
@@ -68,7 +69,7 @@ const AddActivity = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/semana", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/semana"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         const { data } = result;
@@ -89,7 +90,7 @@ const AddActivity = () => {
     };
 
     fetch(
-      "https://api.textechsolutionscr.com/api/v1/semanas/ordenes",
+      (TEXTECH_API_ORIGIN + "/api/v1/semanas/ordenes"),
       requestOptions
     )
       .then((response) => response.json())
@@ -126,7 +127,7 @@ const AddActivity = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/empresas", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -147,7 +148,7 @@ const AddActivity = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/ordenes", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/ordenes"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("ordenes")) {
@@ -234,7 +235,7 @@ const AddActivity = () => {
     console.log(raw);
     
     fetch(
-      "https://api.textechsolutionscr.com/api/v1/asignar/ordenes/semanas",
+      (TEXTECH_API_ORIGIN + "/api/v1/asignar/ordenes/semanas"),
       requestOptions
     )
       .then((response) => response.json())

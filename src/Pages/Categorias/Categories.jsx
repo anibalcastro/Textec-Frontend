@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import Cookies from "js-cookie";
 import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
@@ -25,7 +26,7 @@ const Categories = () => {
                 redirect: 'follow'
             };
 
-            fetch("https://api.textechsolutionscr.com/api/v1/categorias", requestOptions)
+            fetch((TEXTECH_API_ORIGIN + "/api/v1/categorias"), requestOptions)
                 .then(response => response.json())
                 .then(result => {
                     if (result.hasOwnProperty("data")) {
@@ -116,7 +117,7 @@ const Categories = () => {
             redirect: 'follow'
         };
 
-        fetch("https://api.textechsolutionscr.com/api/v1/categoria/registrar", requestOptions)
+        fetch((TEXTECH_API_ORIGIN + "/api/v1/categoria/registrar"), requestOptions)
             .then(response => response.json())
             .then(result => {
                 const { status, error } = result;

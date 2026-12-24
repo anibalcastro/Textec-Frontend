@@ -1,4 +1,5 @@
 /* eslint-disable eqeqeq */
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import CardMediciones from "../../components/card-mediciones/Card-Mediciones";
@@ -49,7 +50,7 @@ const DetalleClienteMediciones = () => {
     //console.log(`https://api.textechsolutionscr.com/apiv1/medicion/${parametro.userId}`)
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/medicion/${parametro.userId}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/medicion/${parametro.userId}`,
       requestOptions
     )
       .then((response) => response.json())

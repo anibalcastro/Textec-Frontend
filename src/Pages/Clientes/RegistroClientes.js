@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Logo from "../../Images/Logos/Icono (1).webp";
@@ -66,7 +67,7 @@ const RegistroCliente = () => {
         redirect: "follow",
       };
     
-      fetch("https://api.textechsolutionscr.com/api/v1/clientes", requestOptions)
+      fetch((TEXTECH_API_ORIGIN + "/api/v1/clientes"), requestOptions)
         .then((response) => response.json())
         .then((result) => {
           if (result.hasOwnProperty("data")) {
@@ -160,7 +161,7 @@ const RegistroCliente = () => {
       };
   
       fetch(
-        "https://api.textechsolutionscr.com/api/v1/clientes/registrar",
+        (TEXTECH_API_ORIGIN + "/api/v1/clientes/registrar"),
         requestOptions
       )
         .then((response) => response.json())
@@ -220,7 +221,7 @@ const RegistroCliente = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/empresas", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {

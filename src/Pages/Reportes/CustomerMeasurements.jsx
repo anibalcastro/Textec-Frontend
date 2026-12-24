@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header/Header";
 import TableReportCustomersMeasurement from "../../components/Tables/TableReportCustomersMeasurement";
@@ -40,7 +41,7 @@ export default function CustomerMeasurements() {
     };
 
     fetch(
-      "https://api.textechsolutionscr.com/api/v1/vista/mediciones-clientes",
+      (TEXTECH_API_ORIGIN + "/api/v1/vista/mediciones-clientes"),
       requestOptions
     )
       .then((response) => response.json())
@@ -117,7 +118,7 @@ export default function CustomerMeasurements() {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/empresas", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/empresas"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -149,7 +150,7 @@ export default function CustomerMeasurements() {
       };
   
       fetch(
-        `https://api.textechsolutionscr.com/api/v1/mediciones-clientes/${companySelect}`,
+        `${TEXTECH_API_ORIGIN}/api/v1/mediciones-clientes/${companySelect}`,
         requestOptions
       )
         .then((response) => response.json())

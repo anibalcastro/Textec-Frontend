@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Header from "../Header/Header";
 import Cookies from "js-cookie";
@@ -68,7 +69,7 @@ const Detail = ({
     console.log(identity_order)
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/orders/${identity_order}/files`,
+      `${TEXTECH_API_ORIGIN}/api/v1/orders/${identity_order}/files`,
       requestOptions
     )
       .then((response) => response.json())
@@ -112,7 +113,7 @@ const Detail = ({
     }
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/personas/orden/${idOrden}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/personas/orden/${idOrden}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -150,7 +151,7 @@ const Detail = ({
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/personas/modificar/estado/${itemId}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/personas/modificar/estado/${itemId}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -196,7 +197,7 @@ const Detail = ({
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/personas/taller/modificar/estado/${itemId}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/personas/taller/modificar/estado/${itemId}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -252,7 +253,7 @@ const Detail = ({
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/orden/pizarra/${order.id}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/orden/pizarra/${order.id}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -289,7 +290,7 @@ const Detail = ({
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/orden/tela/${order.id}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/orden/tela/${order.id}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -380,7 +381,7 @@ const Detail = ({
         };
 
         fetch(
-          `https://api.textechsolutionscr.com/api/v1/files/delete/${file_path}`,
+          `${TEXTECH_API_ORIGIN}/api/v1/files/delete/${file_path}`,
           requestOptions
         )
           .then((response) => response.json())
@@ -424,7 +425,7 @@ const Detail = ({
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/entregado/orden/modificar/estado/${detailId}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/entregado/orden/modificar/estado/${detailId}`,
       requestOptions
     )
       .then((response) => response.json())

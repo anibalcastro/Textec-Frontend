@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Logo from "../Images/Logos/Logo Textech.webp";
 import Card from "../components/card-information/card";
@@ -32,7 +33,7 @@ export default function Dashboard() {
       };
 
       const response = await fetch(
-        "https://api.textechsolutionscr.com/api/v1/clientes/cantidad/cantidad",
+        (TEXTECH_API_ORIGIN + "/api/v1/clientes/cantidad/cantidad"),
         requestOptions
       );
       const result = await response.json();
@@ -52,7 +53,7 @@ export default function Dashboard() {
       };
 
       const response = await fetch(
-        "https://api.textechsolutionscr.com/api/v1/mediciones/cantidad/cantidad",
+        (TEXTECH_API_ORIGIN + "/api/v1/mediciones/cantidad/cantidad"),
         requestOptions
       );
       const result = await response.json();
@@ -74,7 +75,7 @@ export default function Dashboard() {
       };
 
       fetch(
-        "https://api.textechsolutionscr.com/api/v1/empresas/cantidad",
+        (TEXTECH_API_ORIGIN + "/api/v1/empresas/cantidad"),
         requestOptions
       )
         .then((response) => response.json())
@@ -96,7 +97,7 @@ export default function Dashboard() {
       };
 
       fetch(
-        "https://api.textechsolutionscr.com/api/v1/ordenes/cantidad",
+        (TEXTECH_API_ORIGIN + "/api/v1/ordenes/cantidad"),
         requestOptions
       )
         .then((response) => response.json())

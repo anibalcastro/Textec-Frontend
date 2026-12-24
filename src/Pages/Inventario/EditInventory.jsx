@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header/Header";
 import Cookies from "js-cookie";
@@ -107,7 +108,7 @@ const EditInventory = () => {
     };
 
     fetch(
-      "https://api.textechsolutionscr.com/api/v1/categorias",
+      (TEXTECH_API_ORIGIN + "/api/v1/categorias"),
       requestOptions
     )
       .then((response) => response.json())
@@ -132,7 +133,7 @@ const EditInventory = () => {
     };
 
     fetch(
-      "https://api.textechsolutionscr.com/api/v1/proveedores/info",
+      (TEXTECH_API_ORIGIN + "/api/v1/proveedores/info"),
       requestOptions
     )
       .then((response) => response.json())
@@ -157,7 +158,7 @@ const EditInventory = () => {
     };
 
     fetch(
-      "https://api.textechsolutionscr.com/api/v1/inventario",
+      (TEXTECH_API_ORIGIN + "/api/v1/inventario"),
       requestOptions
     )
       .then((response) => response.json())
@@ -228,7 +229,7 @@ const EditInventory = () => {
       redirect: 'follow'
     };
   
-    fetch(`https://api.textechsolutionscr.com/api/v1/inventario/modificar/${inventarioId}`, requestOptions)
+    fetch(`${TEXTECH_API_ORIGIN}/api/v1/inventario/modificar/${inventarioId}`, requestOptions)
       .then((response) => response.json())
       .then((result) => {
         const { status, mensaje, error } = result;

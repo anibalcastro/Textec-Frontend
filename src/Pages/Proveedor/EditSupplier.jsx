@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header/Header";
 import Logo from "../../Images/Logos/Icono (1).webp";
@@ -45,7 +46,7 @@ const EditSupplier = () => {
       redirect: "follow",
     };
 
-    fetch(`https://api.textechsolutionscr.com/api/v1/proveedor/${supplierId}` , requestOptions)
+    fetch(`${TEXTECH_API_ORIGIN}/api/v1/proveedor/${supplierId}` , requestOptions)
       .then((response) => response.json())
       .then((result) => {
         

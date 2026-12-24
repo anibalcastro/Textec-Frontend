@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Logo from "../../Images/Logos/Icono (1).webp";
 import Cookies from "js-cookie";
@@ -86,7 +87,7 @@ const RegistroMedicionCliente = ({ clientes }) => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/cliente/${parametro.userId}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/cliente/${parametro.userId}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -115,7 +116,7 @@ const RegistroMedicionCliente = ({ clientes }) => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/medicion/${identificador.userId}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/medicion/${identificador.userId}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -468,7 +469,7 @@ const RegistroMedicionCliente = ({ clientes }) => {
 
       try {
         const response = await fetch(
-          "https://api.textechsolutionscr.com/api/v1/mediciones/agregar",
+          (TEXTECH_API_ORIGIN + "/api/v1/mediciones/agregar"),
           requestOptions
         );
         const result = await response.json();

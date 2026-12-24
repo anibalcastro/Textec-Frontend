@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState } from "react";
 import Swal from "sweetalert2";
 
@@ -51,7 +52,7 @@ const TableCategories = ({ datos, token }) => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/categorias/eliminar/${id}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/categorias/eliminar/${id}`,
       requestOptions
     )
       .then((response) => response.json())

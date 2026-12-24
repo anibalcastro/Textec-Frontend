@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header/Header";
 import Cookies from "js-cookie";
@@ -53,7 +54,7 @@ const AccountsReceivable = () => {
       redirect: "follow",
     };
 
-    fetch("https://api.textechsolutionscr.com/api/v1/vista/saldos-pendientes", requestOptions)
+    fetch((TEXTECH_API_ORIGIN + "/api/v1/vista/saldos-pendientes"), requestOptions)
       .then((response) => response.json())
       .then((result) => {
         if (result.hasOwnProperty("data")) {
@@ -85,7 +86,7 @@ const AccountsReceivable = () => {
         redirect: 'follow'
       };
 
-      fetch(`https://api.textechsolutionscr.com/api/v1/pdf/saldos-pendientes`, requestOptions)
+      fetch(`${TEXTECH_API_ORIGIN}/api/v1/pdf/saldos-pendientes`, requestOptions)
         .then(response => response.json())
         .then(result => {
           const download_url = decodeURIComponent(result.download_url);

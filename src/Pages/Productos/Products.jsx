@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import ProductFilter  from "../../components/Filters/Filtro-productos";
@@ -25,7 +26,7 @@ const Productos = () => {
                 redirect: 'follow'
             };
 
-            fetch("https://api.textechsolutionscr.com/api/v1/productos", requestOptions)
+            fetch((TEXTECH_API_ORIGIN + "/api/v1/productos"), requestOptions)
                 .then(response => response.json())
                 .then(result => {
                     if (result.hasOwnProperty("data")) {

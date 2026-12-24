@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Logo from "../../Images/Logos/Icono (1).webp";
@@ -64,7 +65,7 @@ const ProductDetail = () => {
     }
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/producto/detalle/${id_producto}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/producto/detalle/${id_producto}`,
       requestOptions
     )
       .then((response) => {
@@ -98,7 +99,7 @@ const ProductDetail = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/productos/eliminar/${productId}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/productos/eliminar/${productId}`,
       requestOptions
     )
       .then((response) => response.json())

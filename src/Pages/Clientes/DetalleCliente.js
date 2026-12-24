@@ -1,3 +1,4 @@
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import Logo from "../../Images/Logos/Icono (1).webp";
@@ -26,7 +27,7 @@ const DetalleCliente = () => {
       redirect: "follow",
     };
   
-    fetch(`https://api.textechsolutionscr.com/api/v1/info/cliente/${clienteId}`, requestOptions)
+    fetch(`${TEXTECH_API_ORIGIN}/api/v1/info/cliente/${clienteId}`, requestOptions)
       .then((response) => {
         if (!response.ok) {
           throw new Error(`Error en la respuesta: ${response.statusText}`);
@@ -69,7 +70,7 @@ const DetalleCliente = () => {
     };
 
     fetch(
-      `https://api.textechsolutionscr.com/api/v1/clientes/eliminar/${idCliente}`,
+      `${TEXTECH_API_ORIGIN}/api/v1/clientes/eliminar/${idCliente}`,
       requestOptions
     )
       .then((response) => response.json())
