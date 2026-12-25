@@ -13,7 +13,7 @@ export function puedeEditar(rol) {
   return rol === 'Admin' || rol === 'Colaborador';
 }
 
-export async function textechFetch(input, options = {}) {
+async function requestTextec(input, options = {}) {
   const url = new URL(input);
   if (url.origin !== TEXTECH_API_ORIGIN || !url.pathname.startsWith('/api/v1/') ||
       url.username || url.password) throw new Error('Destino de API no permitido.');
@@ -57,4 +57,28 @@ export async function textechFetch(input, options = {}) {
     }
   };
   return res;
+}
+
+let activeTextec = 0;
+let delayTextec;
+let barTextec;
+export async function textechFetch(...args) {
+  if (++activeTextec === 1) {
+    delayTextec = setTimeout(() => {
+      barTextec = document.createElement("div");
+      barTextec.setAttribute("role","status");
+      barTextec.className="tt-progress";
+      barTextec.textContent="Cargando…";
+      document.body.appendChild(barTextec);
+    }, 220);
+  }
+  try {
+    return await requestTextec(...args);
+  } finally {
+    if (--activeTextec === 0) {
+      clearTimeout(delayTextec);
+      barTextec?.remove();
+      barTextec = null;
+    }
+  }
 }

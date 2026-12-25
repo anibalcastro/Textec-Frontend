@@ -32,7 +32,7 @@ const OrderDetail = () => {
     fetchOrder();
     getCompany();
     getProducts();
-    loadingData();
+
     console.log(token);
     console.log(invoice)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -293,31 +293,7 @@ const OrderDetail = () => {
 
  
 
-  const loadingData = () => {
-    let timerInterval;
-    Swal.fire({
-      title: "Cargando datos!",
-      html: "Se va a cerrar en <b></b> segundo",
-      timer: 3000, // Cambiar a la duración en segundos (por ejemplo, 2 segundos)
-      timerProgressBar: true,
-      didOpen: () => {
-        Swal.showLoading();
-        const b = Swal.getHtmlContainer().querySelector("b");
-        timerInterval = setInterval(() => {
-          const timerLeftInSeconds = Math.ceil(Swal.getTimerLeft() / 1000); // Convertir milisegundos a segundos y redondear hacia arriba
-          b.textContent = timerLeftInSeconds;
-        }, 1000); // Actualizar cada segundo
-      },
-      willClose: () => {
-        clearInterval(timerInterval);
-      },
-    }).then((result) => {
-      /* Read more about handling dismissals below */
-      if (result.dismiss === Swal.DismissReason.timer) {
-        // El temporizador ha expirado
-      }
-    });
-  };
+
 
   const addFile = () => {
     // Utilizar SweetAlert para mostrar el formulario

@@ -149,3 +149,8 @@ body:has(.tt-shell) .swal2-confirm:not([style*="background-color"]){background:#
 }
 @media(max-width:360px){.tt-shell .tx-user b{font-size:10px;padding-inline:7px}.tt-shell .tx-brand{font-size:14px}.tt-frame{padding-inline:11px}}
 @media print{.tt-shell .tt-rail,.tt-top,.tt-trail,.tt-menu,.tt-shade{display:none!important}.tt-shell .tt-main{margin:0}.tt-frame{padding:0}.tt-page .tt-table{overflow:visible}}
+
+.tt-progress{position:fixed;bottom:18px;right:18px;z-index:1050;background:#133c40;color:white;display:flex;align-items:center;gap:10px;border-radius:24px;padding:10px 17px;font:600 13px system-ui;pointer-events:none;box-shadow:0 5px 14px #103b3922}
+.tt-progress:before{content:"";width:15px;height:15px;border-radius:50%;border:2px solid #ffffff66;border-top-color:white;animation:tt-spin .8s linear infinite}
+@keyframes tt-spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.tt-progress:before{animation:none}}

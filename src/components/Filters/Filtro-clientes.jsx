@@ -1,7 +1,7 @@
 import TextecTable from "../TextecTable.jsx";
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import Swal from "sweetalert2";
+
 import "sweetalert2/dist/sweetalert2.css";
 
 const FiltroClientes = ({ datos }) => {
@@ -11,11 +11,11 @@ const FiltroClientes = ({ datos }) => {
   const [typeFilter, setTypeFilter] = useState("nombre");
   const [name, setName] = useState("");
 
-  const [isDataLoaded, setIsDataLoaded] = useState(false);
+
 
   useEffect(() => {
     cargarFiltros();
-    loadingData();
+
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [datos]);
@@ -75,17 +75,7 @@ const FiltroClientes = ({ datos }) => {
     return [];
   };
 
-  const loadingData = () => {
-    if (isDataLoaded) return;
-    Swal.fire({
-      title: "Cargando datos!",
-      html: "Se va a cerrar en <b></b> segundos",
-      timer: 2000,
-      timerProgressBar: true,
-      didOpen: () => Swal.showLoading(),
-      willClose: () => setIsDataLoaded(true),
-    });
-  };
+
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;

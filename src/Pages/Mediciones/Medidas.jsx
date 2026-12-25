@@ -1,3 +1,4 @@
+import TablaRemota from "../../components/TablaRemota";
 import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
@@ -57,4 +58,4 @@ const Mediciones = () => {
   );
 };
 
-export default Mediciones;
+export default function Listado(){return <TablaRemota tipo="mediciones" Anterior={Mediciones}/>;}

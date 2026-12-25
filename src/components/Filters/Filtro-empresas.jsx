@@ -1,7 +1,7 @@
 import TextecTable from "../TextecTable.jsx";
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import Swal from "sweetalert2";
+
 
 const FiltroEmpresa = ({ datos }) => {
   const [filtro, setFiltro] = useState("");
@@ -10,7 +10,7 @@ const FiltroEmpresa = ({ datos }) => {
   useEffect(() => {
     setFiltro("");
     setCurrentPage(1); // Resetear la página cuando los datos cambian
-    loadingData()
+
   }, []);
 
   const handleFiltroChange = (event) => {
@@ -26,31 +26,7 @@ const FiltroEmpresa = ({ datos }) => {
     return datosFiltrados;
   };
 
-  const loadingData = () => {
-    let timerInterval;
-    Swal.fire({
-      title: "Cargando datos!",
-      html: "Se va a cerrar en <b></b> segundo",
-      timer: 3000, // Cambiar a la duración en segundos (por ejemplo, 2 segundos)
-      timerProgressBar: true,
-      didOpen: () => {
-        Swal.showLoading();
-        const b = Swal.getHtmlContainer().querySelector("b");
-        timerInterval = setInterval(() => {
-          const timerLeftInSeconds = Math.ceil(Swal.getTimerLeft() / 1000); // Convertir milisegundos a segundos y redondear hacia arriba
-          b.textContent = timerLeftInSeconds;
-        }, 1000); // Actualizar cada segundo
-      },
-      willClose: () => {
-        clearInterval(timerInterval);
-      },
-    }).then((result) => {
-      /* Read more about handling dismissals below */
-      if (result.dismiss === Swal.DismissReason.timer) {
-        // El temporizador ha expirado
-      }
-    });
-  };
+
 
   const itemsPerPage = 80; // Número de empresas por página
   const indexOfLastItem = currentPage * itemsPerPage;

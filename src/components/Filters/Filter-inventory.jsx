@@ -1,6 +1,6 @@
 import TextecTable from "../TextecTable.jsx";
 import React, { useState, useEffect } from "react";
-import Swal from "sweetalert2";
+
 import Lapiz from "../../Images/Icon/lapiz.png";
 import { useNavigate } from "react-router-dom";
 
@@ -15,7 +15,7 @@ const FilterInventory = ({ datos }) => {
     setFilter("");
     setCurrentPage(1);
 
-    loadingData();
+
   }, []);
 
   const handleEditarClick = (id) => {
@@ -37,42 +37,7 @@ const FilterInventory = ({ datos }) => {
     return datosFiltrados;
   };
 
-  const loadingData = () => {
-    let timerInterval;
 
-    const showLoadingAlert = () => {
-      Swal.fire({
-        title: "Cargando datos!",
-        html: "Se va a cerrar en <b></b> segundo",
-        timer: 3000, // Cambiar a la duración en milisegundos (por ejemplo, 3000 milisegundos)
-        timerProgressBar: true,
-        didOpen: () => {
-          Swal.showLoading();
-          const b = Swal.getHtmlContainer().querySelector("b");
-          timerInterval = setInterval(() => {
-            const timerLeftInSeconds = Math.ceil(Swal.getTimerLeft() / 1000); // Convertir milisegundos a segundos y redondear hacia arriba
-            b.textContent = timerLeftInSeconds;
-          }, 1000); // Actualizar cada segundo
-        },
-        willClose: () => {
-          clearInterval(timerInterval);
-          const tablaReparacion = document.getElementById("tabla-reparacion");
-          if (tablaReparacion) {
-            const estaLlena = tablaReparacion.rows.length > 0; // Verificar si la tabla tiene alguna fila
-            if (!estaLlena) {
-              showLoadingAlert(); // Mostrar la alerta si la tabla no está llena
-            }
-          }
-        },
-      }).then((result) => {
-        if (result.dismiss === Swal.DismissReason.timer) {
-          // El temporizador ha expirado
-        }
-      });
-    };
-
-    showLoadingAlert(); // Mostrar la primera alerta
-  };
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;

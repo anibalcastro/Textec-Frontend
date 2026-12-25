@@ -1,0 +1,11 @@
+.tt-page .tl-tools{display:grid;grid-template-columns:minmax(150px,1fr) auto auto auto;gap:10px;margin:14px 0}
+.tt-page .tl-tools :is(input,select){width:100%;height:44px;min-width:0;margin:0;border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;padding:0 12px;font:inherit}
+.tt-page .tl-pages{display:flex;align-items:center;gap:14px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px;font-size:13px}
+.tl-pages span{margin-right:auto}
+.tt-page .tl-pages button:disabled{opacity:.48;cursor:default}
+.tt-page .tl-pending{padding:22px;color:var(--teal);background:white;border-radius:14px;border:1px solid var(--line)}
+.tt-page .tl-pending:after{content:"";display:block;height:140px;margin-top:20px;background:repeating-linear-gradient(#ebf2f1 0 20px,transparent 20px 42px)}
+@media(max-width:760px){.tt-page .tl-tools{grid-template-columns:1fr 1fr}.tt-page .tl-tools>:first-child,.tt-page .tl-tools>:nth-child(2){grid-column:1/-1}.tt-page .tl-pages{justify-content:space-between;gap:6px}.tl-pages span{width:100%}.tt-page .tl-tools select{font-size:13px;padding:0 4px}.tt-page .tl-pages button{padding:10px}}
+.tt-page .tl-pages button,.tt-page .tl-tools~p button{background:#126762;color:white;border:none;padding:10px 14px;font:600 13px system-ui;border-radius:10px;min-height:42px;cursor:pointer}
+.tt-page .tl-pages button:hover:not(:disabled){background:#133c40}
+@media(max-width:360px){.tt-page .tl-pages button{padding:8px}}

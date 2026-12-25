@@ -3,7 +3,7 @@ import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import Swal from "sweetalert2";
+
 import Cookies from "js-cookie";
 
 const FilterRepair = ({ datos }) => {
@@ -43,7 +43,7 @@ const FilterRepair = ({ datos }) => {
     };
 
     fetchCompany();
-    loadingData();
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -114,42 +114,7 @@ const FilterRepair = ({ datos }) => {
     }
   };
 
-  const loadingData = () => {
-    let timerInterval;
 
-    const showLoadingAlert = () => {
-      Swal.fire({
-        title: "Cargando datos!",
-        html: "Se va a cerrar en <b></b> segundo",
-        timer: 3000, // Cambiar a la duración en milisegundos (por ejemplo, 3000 milisegundos)
-        timerProgressBar: true,
-        didOpen: () => {
-          Swal.showLoading();
-          const b = Swal.getHtmlContainer().querySelector("b");
-          timerInterval = setInterval(() => {
-            const timerLeftInSeconds = Math.ceil(Swal.getTimerLeft() / 1000); // Convertir milisegundos a segundos y redondear hacia arriba
-            b.textContent = timerLeftInSeconds;
-          }, 1000); // Actualizar cada segundo
-        },
-        willClose: () => {
-          clearInterval(timerInterval);
-          const tablaReparacion = document.getElementById("tabla-reparacion");
-          if (tablaReparacion) {
-            const estaLlena = tablaReparacion.rows.length > 0; // Verificar si la tabla tiene alguna fila
-            if (!estaLlena) {
-              showLoadingAlert(); // Mostrar la alerta si la tabla no está llena
-            }
-          }
-        },
-      }).then((result) => {
-        if (result.dismiss === Swal.DismissReason.timer) {
-          // El temporizador ha expirado
-        }
-      });
-    };
-
-    showLoadingAlert(); // Mostrar la primera alerta
-  };
 
   const nameCompany = (companyId) => {
     const empresaEncontrada = company.find(

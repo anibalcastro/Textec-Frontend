@@ -1,3 +1,4 @@
+import TablaRemota from "../../components/TablaRemota";
 import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
@@ -99,4 +100,4 @@ const Productos = () => {
     )
 }
 
-export default Productos;
+export default function Listado(){return <TablaRemota tipo="productos" Anterior={Productos}/>;}
