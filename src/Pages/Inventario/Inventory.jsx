@@ -83,7 +83,7 @@ const Inventory = () => {
 
   const notifyAdmin = () => {
 
-    generateInventory();
+
 
 
     Swal.fire({
@@ -96,7 +96,7 @@ const Inventory = () => {
       reverseButtons: true,
     }).then((result) => {
       
-      const mensaje = "Estimado administrador, espero que este mensaje le encuentre bien. Adjunto link: " + TEXTECH_API_ORIGIN + "/storage/reportes/Inventario.pdf, para que pueda observar el inventario actualizado. Quedo a la espera de su pronta respuesta. ¡Gracias!";
+      const mensaje = "El inventario se actualizó. Iniciá sesión en Textec y abrí Reportes → Inventario para consultar el documento. " + window.location.origin + "/";
 
       if (result.isConfirmed) {
         // Acción si el usuario elige WhatsApp
@@ -155,25 +155,6 @@ const Inventory = () => {
       })
       .catch((error) => console.log("Error durante la petición:", error));
   };
-
-  const generateInventory = () => {
- 
-      var myHeaders = new Headers();
-      myHeaders.append("Authorization", `Bearer  ${token}`);
-
-      var requestOptions = {
-        method: 'GET',
-        headers: myHeaders,
-        redirect: 'follow'
-      };
-
-      textechFetch(`${TEXTECH_API_ORIGIN}/api/v1/reporte-inventario`, requestOptions)
-        .then(response => response.json())
-        .then(result => {
-          console.log(result);
-        })
-        .catch(error => console.log('error', error));
-  }
 
   const permisosColaborador = validarPermisos();
 

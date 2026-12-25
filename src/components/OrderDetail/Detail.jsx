@@ -1,3 +1,4 @@
+import { descargarAdjunto } from "../../descargas";
 import TextecTable from "../TextecTable.jsx";
 import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
@@ -5,7 +6,7 @@ import React, { useEffect, useState } from "react";
 import Header from "../Header/Header";
 import Cookies from "js-cookie";
 import Swal from "sweetalert2";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 const Detail = ({
   order,
@@ -768,14 +769,12 @@ const Detail = ({
               {files.map((item, index) => (
                 <tr key={`${item.nombreArchivo}-${index}`}>
                   <td>
-                    <Link className="link-nombre" to={item.download_url}>
-                      {`${item.nombreArchivo}`}
-                    </Link>
+                    {puedeEditar(role) ? <button type="button" className="link-nombre" onClick={() => descargarAdjunto(ordenId,item)}>{item.nombreArchivo}</button> : <span>{item.nombreArchivo}</span>}
                   </td>
                   <td>
                     {role === "Admin" && (<button
                       className="btn-eliminar"
-                      onClick={() => deleteFile(item.nombreArchivo)}
+                      onClick={() => deleteFile(item.id)}
                     >
                       Eliminar
                     </button>)}

@@ -1,3 +1,4 @@
+import { guardarDocumento, falloDescarga } from "../../descargas";
 import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
@@ -175,18 +176,9 @@ const DetailPayment = () => {
       `${TEXTECH_API_ORIGIN}/api/v1/pdf/pagos/${tipo}/${id}`,
       requestOptions
     )
-      .then((response) => response.json())
-      .then((result) => {
-        const download_url = decodeURIComponent(result.download_url);
-        const downloadLink = document.createElement("a");
-        downloadLink.href = download_url;
-        downloadLink.target = "_self"; // Abrir en una nueva pestaña
-        document.body.appendChild(downloadLink);
-        downloadLink.click();
-        document.body.removeChild(downloadLink);
-        Swal.close();
-      })
-      .catch((error) => console.log("error", error));
+      .then(response => guardarDocumento(response))
+        .then(() => Swal.close())
+        .catch(falloDescarga);
   };
 
   const getProducts = () => {

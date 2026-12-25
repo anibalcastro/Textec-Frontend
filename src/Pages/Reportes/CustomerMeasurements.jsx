@@ -1,3 +1,4 @@
+import { guardarDocumento, falloDescarga } from "../../descargas";
 import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
@@ -154,21 +155,9 @@ export default function CustomerMeasurements() {
         `${TEXTECH_API_ORIGIN}/api/v1/mediciones-clientes/${companySelect}`,
         requestOptions
       )
-        .then((response) => response.json())
-        .then((result) => {
-          const download_url = decodeURIComponent(result.download_url);
-          const downloadLink = document.createElement("a");
-          downloadLink.href = download_url;
-          downloadLink.target = "_self"; // Abrir en una nueva pestaña
-          document.body.appendChild(downloadLink);
-          downloadLink.click();
-          document.body.removeChild(downloadLink);
-          Swal.close();
-        })
-        .catch((error) => {
-          console.error("Error durante la descarga del PDF:", error);
-          console.log("Respuesta completa:", error.response); // Asumiendo que tienes una propiedad 'response' en el objeto de error
-        });
+        .then(response => guardarDocumento(response))
+        .then(() => Swal.close())
+        .catch(falloDescarga);
     }
     else{
       Swal.fire(

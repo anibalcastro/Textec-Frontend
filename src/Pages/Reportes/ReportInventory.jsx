@@ -1,3 +1,4 @@
+import { guardarDocumento, falloDescarga } from "../../descargas";
 import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
@@ -88,18 +89,9 @@ const ReportInventory = () => {
       };
 
       textechFetch(`${TEXTECH_API_ORIGIN}/api/v1/reporte-inventario`, requestOptions)
-        .then(response => response.json())
-        .then(result => {
-          const download_url = decodeURIComponent(result.download_url);
-          const downloadLink = document.createElement("a");
-          downloadLink.href = download_url;
-          downloadLink.target = "_self"; // Abrir en una nueva pestaña
-          document.body.appendChild(downloadLink);
-          downloadLink.click();
-          document.body.removeChild(downloadLink);
-          Swal.close();
-        })
-        .catch(error => console.log('error', error));
+        .then(response => guardarDocumento(response))
+        .then(() => Swal.close())
+        .catch(falloDescarga);
   };
 
   return (
