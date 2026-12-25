@@ -12,7 +12,7 @@ const NoEncontrada = () => {
                 <div className="container modulos-nuevos">
                 <p className="textech">La dirección que proporcionaste, no esta definida en nuestra aplicación web, por favor dirijase al inicio.</p>
                 <Link to='/inicio'>
-                    <button className="btn-regresar">
+                    <button data-tt-action="back" className="btn-regresar">
                         Regresar
                     </button>
                 </Link>

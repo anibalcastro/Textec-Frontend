@@ -422,7 +422,7 @@ const OrderDetail = () => {
 
       <div className="container botones-contenedor">
         <Link to="/orden">
-          <button className="btn">Regresar</button>
+          <button data-tt-action="back" className="btn">Regresar</button>
         </Link>
 
         {collaboratorPermissions && (

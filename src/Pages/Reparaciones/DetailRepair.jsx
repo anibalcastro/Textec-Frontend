@@ -353,7 +353,7 @@ const RepairDetail = () => {
 
       <div className="container botones-contenedor">
         <Link to="/reparaciones">
-          <button className="btn">Regresar</button>
+          <button data-tt-action="back" className="btn">Regresar</button>
         </Link>
 
         {collaboratorPermissions && order && order.id && (

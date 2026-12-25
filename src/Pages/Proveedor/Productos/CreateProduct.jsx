@@ -1,3 +1,4 @@
+import TextecTable from "../../../components/TextecTable.jsx";
 import { textechFetch, puedeEditar } from "../../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
@@ -194,7 +195,7 @@ const CreateProduct = () => {
       <hr className="division"></hr>
       <h2 className="titulo-encabezado">Productos por agregar</h2>
 
-      <table className="tabla-medidas">
+      <TextecTable className="tabla-medidas">
         <thead>
           <tr>
             <th>Nombre</th>
@@ -220,7 +221,7 @@ const CreateProduct = () => {
             </tr>
           ))}
         </tbody>
-      </table>
+      </TextecTable>
 
       <div className="container botones-contenedor">
         <button onClick={() => createProduct()} className="btn-registrar">
@@ -228,7 +229,7 @@ const CreateProduct = () => {
         </button>
 
         <Link to={`/proveedores/${supplierId}`}>
-          <button className="btn-registrar">Regresar</button>
+          <button data-tt-action="back" className="btn-registrar">Regresar</button>
         </Link>
       </div>
     </React.Fragment>

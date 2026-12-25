@@ -316,7 +316,7 @@ const RegistroEmpresa = () => {
               Registrar
             </button>
             <Link to="/empresas">
-              <button className="btn-registrar">Regresar</button>
+              <button data-tt-action="back" className="btn-registrar">Regresar</button>
             </Link>
           </div>
         </form>

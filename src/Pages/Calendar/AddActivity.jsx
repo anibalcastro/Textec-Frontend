@@ -1,3 +1,4 @@
+import TextecTable from "../../components/TextecTable.jsx";
 import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
@@ -274,7 +275,7 @@ const AddActivity = () => {
       <Header title={`Agregar Actividades - ${nSemana}`} />
 
       <div className="container containerOrders">
-        <table className="tabla-medidas">
+        <TextecTable className="tabla-medidas">
           <thead>
             <tr>
               <th></th>
@@ -297,12 +298,12 @@ const AddActivity = () => {
                 </td>
                 <td>{dato.titulo}</td>
                 <td>{nameCompany(dato.id_empresa)}</td>
-                <td>{dato.estado}</td>
+                <td><span className="tt-status" data-state={dato.estado}>{dato.estado}</span></td>
                 <td>{formatDate(dato.fecha_orden)}</td>
               </tr>
             ))}
           </tbody>
-        </table>
+        </TextecTable>
       </div>
 
       <button className="btn btn-primary mb-3" onClick={() => saveActivities()}>

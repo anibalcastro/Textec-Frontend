@@ -1,3 +1,4 @@
+import TextecTable from "../TextecTable.jsx";
 import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React from "react";
@@ -95,7 +96,7 @@ const ProductSupplierTable = ({ productSupplier }) => {
       {productSupplier.length > 0 ? (
         <>
           <Header title="Productos del proveedor" />
-          <table className="tabla-medidas">
+          <TextecTable cards className="tabla-medidas">
             <thead>
               <tr>
                 <th>#</th>
@@ -134,7 +135,7 @@ const ProductSupplierTable = ({ productSupplier }) => {
                   </tr>
                 ))}
             </tbody>
-          </table>
+          </TextecTable>
 
           <hr></hr>
         </>

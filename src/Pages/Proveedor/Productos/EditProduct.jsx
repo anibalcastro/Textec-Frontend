@@ -144,7 +144,7 @@ const EditProduct = () => {
                             Guardar
                         </button>
                         <Link to={`/proveedores/${product.proveedor_id}`}>
-                            <button className="btn-registrar">Regresar</button>
+                            <button data-tt-action="back" className="btn-registrar">Regresar</button>
                         </Link>
                     </div>
                 </form>

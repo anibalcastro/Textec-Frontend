@@ -216,7 +216,7 @@ const DetalleCliente = () => {
 
         <div className="container botones-contenedor">
           <Link to="/clientes">
-            <button className="btn-registrar">Regresar</button>
+            <button data-tt-action="back" className="btn-registrar">Regresar</button>
           </Link>
           
           {permisosColaborador && (<Link to={`/clientes/editar/${userId}`}>
@@ -224,7 +224,7 @@ const DetalleCliente = () => {
             </Link>)}
 
           {permisos && (
-            <button className="btn-registrar" onClick={eliminarCliente}>
+            <button data-tt-action="remove" className="btn-registrar" onClick={eliminarCliente}>
               Eliminar
             </button>
           )}

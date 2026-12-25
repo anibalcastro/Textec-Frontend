@@ -464,7 +464,7 @@ const addPayment = async () => {
 
       <div className="container botones-contenedor">
         <Link to="/pagos">
-          <button className="btn">Regresar</button>
+          <button data-tt-action="back" className="btn">Regresar</button>
         </Link>
 
         {collaboratorPermissions &&

@@ -1,3 +1,4 @@
+import TextecTable from "../TextecTable.jsx";
 import React, { useState, useEffect } from "react";
 import Swal from "sweetalert2";
 import Lapiz from "../../Images/Icon/lapiz.png";
@@ -99,7 +100,7 @@ const FilterInventory = ({ datos }) => {
         />
       </div>
 
-      <table id="tabla-reparacion" className="tabla-medidas">
+      <TextecTable cards id="tabla-reparacion" className="tabla-medidas">
         <thead>
           <tr>
             <th>#</th>
@@ -133,7 +134,7 @@ const FilterInventory = ({ datos }) => {
             </tr>
           ))}
         </tbody>
-      </table>
+      </TextecTable>
 
       <div className="pagination">
         {Array.from({ length: totalPages }, (_, index) => (

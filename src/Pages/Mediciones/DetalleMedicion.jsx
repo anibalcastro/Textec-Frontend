@@ -955,7 +955,7 @@ const DetalleMedicion = () => {
       <div className="container botones-contenedor">
         {/*
             <Link to="/mediciones">
-              <button className="btn-registrar">Regresar</button>
+              <button data-tt-action="back" className="btn-registrar">Regresar</button>
             </Link>
             */}
 
@@ -970,7 +970,7 @@ const DetalleMedicion = () => {
         )}
 
         {permisos ? (
-          <button className="btn-registrar" onClick={eliminarMedicion}>
+          <button data-tt-action="remove" className="btn-registrar" onClick={eliminarMedicion}>
             Eliminar
           </button>
         ) : (

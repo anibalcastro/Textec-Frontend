@@ -1,3 +1,4 @@
+import TextecTable from "../../components/TextecTable.jsx";
 import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
@@ -87,7 +88,7 @@ const WeeklySection = ({ week, dates, activities, weekId }) => {
               {isHidden ? "Mostrar" : "Ocultar"}
             </button>
             {!isHidden && (
-              <table className="table">
+              <TextecTable className="table">
                 <thead>
                   <tr>
                     <th>Orden</th>
@@ -128,7 +129,7 @@ const WeeklySection = ({ week, dates, activities, weekId }) => {
                     </td>
                   </tr>
                 </tbody>
-              </table>
+              </TextecTable>
             )}
           </div>
         </div>

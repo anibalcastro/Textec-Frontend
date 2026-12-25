@@ -1,3 +1,4 @@
+import TextecTable from "../TextecTable.jsx";
 import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
@@ -154,7 +155,7 @@ const FilterOrders = ({ datos, showMonto }) => {
           </select>
         </div>
 
-        <table className="tabla-medidas">
+        <TextecTable cards className="tabla-medidas">
           <thead>
             <tr>
               <th>#</th>
@@ -190,7 +191,7 @@ const FilterOrders = ({ datos, showMonto }) => {
                     )}
                   </td>
                   <td>{nameCompany(dato.id_empresa)}</td>
-                  <td>{dato.estado}</td>
+                  <td><span className="tt-status" data-state={dato.estado}>{dato.estado}</span></td>
                   <td>{dato.pizarra ? "SI" : "NO"}</td>
                   <td>{dato.tela ? "SI" : "NO"}</td>
                   {showMonto && <td>{dato.precio_total}</td>}
@@ -198,7 +199,7 @@ const FilterOrders = ({ datos, showMonto }) => {
                 </tr>
               ))}
           </tbody>
-        </table>
+        </TextecTable>
       </div>
 
       <div className="pagination">

@@ -1,3 +1,4 @@
+import TextecTable from "../../components/TextecTable.jsx";
 import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
@@ -585,7 +586,7 @@ const EditRepair = () => {
 
       <Header title="Detalle de la reparación" />
 
-      <table className="tabla-medidas">
+      <TextecTable className="tabla-medidas">
         <thead>
           <tr>
             <th>Producto</th>
@@ -637,12 +638,12 @@ const EditRepair = () => {
               </tr>
             ))}
         </tbody>
-      </table>
+      </TextecTable>
 
       <hr className="division"></hr>
 
       <Header title="Facturación" />
-      <table className="tabla-medidas">
+      <TextecTable className="tabla-medidas">
         <thead>
           <tr>
             <th>Subtotal</th>
@@ -656,7 +657,7 @@ const EditRepair = () => {
           <td>{formatCurrencyCRC.format(tax)}</td>
           <td>{formatCurrencyCRC.format(total)}</td>
         </tbody>
-      </table>
+      </TextecTable>
 
       <div className="container botones-contenedor">
         <button

@@ -1,3 +1,4 @@
+import TextecTable from "../../components/TextecTable.jsx";
 import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
@@ -813,7 +814,7 @@ const EditOrder = () => {
 
       <Header title="Detalle del pedido" />
 
-      <table className="tabla-medidas">
+      <TextecTable className="tabla-medidas">
         <thead>
           <tr>
             <th style={{ display: "none" }}>ID</th>
@@ -852,12 +853,12 @@ const EditOrder = () => {
               </tr>
             ))}
         </tbody>
-      </table>
+      </TextecTable>
 
       <hr className="division"></hr>
       <Header title="Clientes" />
 
-      <table className="tabla-medidas">
+      <TextecTable className="tabla-medidas">
         <thead>
           <tr>
             <th>Prenda</th>
@@ -885,7 +886,7 @@ const EditOrder = () => {
               </tr>
             ))}
         </tbody>
-      </table>
+      </TextecTable>
       
       
       <hr className="division"></hr>
@@ -893,7 +894,7 @@ const EditOrder = () => {
 
 
       <Header title="Facturación" />
-      <table className="tabla-medidas">
+      <TextecTable className="tabla-medidas">
         <thead>
           <tr>
             <th>Subtotal</th>
@@ -907,7 +908,7 @@ const EditOrder = () => {
           <td>{formatCurrencyCRC.format(Number(tax))}</td>
           <td>{formatCurrencyCRC.format(Number(total))}</td>
         </tbody>
-      </table>
+      </TextecTable>
 
       <div className="container botones-contenedor">
         <button

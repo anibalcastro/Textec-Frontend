@@ -162,7 +162,7 @@ const CreateSupplier = () => {
             <button type="submit" className="btn-registrar">Guardar</button>
 
             <Link to={"/proveedores"}>
-              <button className="btn-registrar">Regresar</button>
+              <button data-tt-action="back" className="btn-registrar">Regresar</button>
             </Link>
           </div>
         </form>

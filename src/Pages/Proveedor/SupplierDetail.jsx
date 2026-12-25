@@ -270,7 +270,7 @@ const SupplierDetail = () => {
 
       <div className="container botones-contenedor">
         <Link to="/proveedores">
-          <button className="btn">Regresar</button>
+          <button data-tt-action="back" className="btn">Regresar</button>
         </Link>
 
         {collaboratorPermissions && (

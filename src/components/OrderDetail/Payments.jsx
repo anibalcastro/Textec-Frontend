@@ -1,3 +1,4 @@
+import TextecTable from "../TextecTable.jsx";
 import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React from "react";
@@ -102,7 +103,7 @@ const PaymentsTable = ({ payments, orderId }) => {
   return (
     <React.Fragment>
       <Header title="Pagos" />
-      <table className="tabla-medidas">
+      <TextecTable className="tabla-medidas">
         <thead>
           <tr>
             <th>#</th>
@@ -140,7 +141,7 @@ const PaymentsTable = ({ payments, orderId }) => {
               </tr>
             ))}
         </tbody>
-      </table>
+      </TextecTable>
 
       <hr></hr>
     </React.Fragment>

@@ -1,3 +1,4 @@
+import TextecTable from "../TextecTable.jsx";
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -139,7 +140,7 @@ const FiltroMediciones = ({ datos }) => {
         </div>
       </div>
 
-      <table className="tabla-medidas">
+      <TextecTable cards className="tabla-medidas">
         <thead>
           <tr>
             <th>#</th>
@@ -165,7 +166,7 @@ const FiltroMediciones = ({ datos }) => {
             </tr>
           ))}
         </tbody>
-      </table>
+      </TextecTable>
 
       <div className="pagination">
         {Array.from({ length: totalPages }, (_, index) => (

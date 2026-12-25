@@ -12,7 +12,7 @@ const NuevosModulos = () => {
                 <div className="container modulos-nuevos">
                 <p className="textech">Estamos trabajando en nuevos módulos de la aplicación Textech.</p>
                 <Link to='/inicio'>
-                    <button className="btn-regresar">
+                    <button data-tt-action="back" className="btn-regresar">
                         Regresar
                     </button>
                 </Link>

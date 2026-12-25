@@ -268,7 +268,7 @@ const ModificarCliente = () => {
                 Guardar
               </button>
               <Link to='/clientes'>
-                <button className="btn-registrar">
+                <button data-tt-action="back" className="btn-registrar">
                   Regresar
                 </button>
               </Link>

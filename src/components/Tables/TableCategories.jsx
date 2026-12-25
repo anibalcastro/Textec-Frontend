@@ -1,3 +1,4 @@
+import TextecTable from "../TextecTable.jsx";
 import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState } from "react";
@@ -89,7 +90,7 @@ const TableCategories = ({ datos, token }) => {
 
   return (
     <React.Fragment>
-      <table id="tabla-reparacion" className="tabla-medidas">
+      <TextecTable cards id="tabla-reparacion" className="tabla-medidas">
         <thead>
           <tr>
             <th>#</th>
@@ -113,7 +114,7 @@ const TableCategories = ({ datos, token }) => {
             </tr>
           ))}
         </tbody>
-      </table>
+      </TextecTable>
 
       <div className="pagination">
         {Array.from({ length: totalPages }, (_, index) => (

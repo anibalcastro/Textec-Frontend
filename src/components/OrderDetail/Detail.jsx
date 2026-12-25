@@ -1,3 +1,4 @@
+import TextecTable from "../TextecTable.jsx";
 import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
@@ -634,7 +635,7 @@ const Detail = ({
 
       <Header title={subtitle} />
 
-      <table className="tabla-medidas">
+      <TextecTable className="tabla-medidas">
         <thead>
           <tr>
             <th>Producto</th>
@@ -679,14 +680,14 @@ const Detail = ({
               </tr>
             ))}
         </tbody>
-      </table>
+      </TextecTable>
       <hr></hr>
 
       {urlReparacion ? null : customerOrder ? (
         <>
           <Header title={"Clientes"} />
 
-          <table className="tabla-medidas">
+          <TextecTable className="tabla-medidas">
             <thead>
               <tr>
                 <th>Prenda</th>
@@ -748,7 +749,7 @@ const Detail = ({
                   );
                 })}
             </tbody>
-          </table>
+          </TextecTable>
         </>
       ) : null}
 
@@ -756,7 +757,7 @@ const Detail = ({
       {Array.isArray(files) && files.length > 0 ? (
         <>
           <Header title="Archivos" />
-          <table className="tabla-medidas">
+          <TextecTable className="tabla-medidas">
             <thead>
               <tr>
                 <th>Nombre Archivo</th>
@@ -782,7 +783,7 @@ const Detail = ({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </TextecTable>
         </>
       ) : null}
 
@@ -790,7 +791,7 @@ const Detail = ({
       {showAmount && invoice ? (
   <>
     <Header title="Facturación" />
-    <table className="tabla-medidas">
+    <TextecTable className="tabla-medidas">
       <thead>
         <tr>
           <th>Subtotal</th>
@@ -815,7 +816,7 @@ const Detail = ({
           </td>
         </tr>
       </tbody>
-    </table>
+    </TextecTable>
   </>
 ) : null}
 

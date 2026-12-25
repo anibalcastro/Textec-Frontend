@@ -219,7 +219,7 @@ const EditProduct = () => {
                             Modificar
                         </button>
                         <Link to="/productos">
-                            <button className="btn-registrar">Regresar</button>
+                            <button data-tt-action="back" className="btn-registrar">Regresar</button>
                         </Link>
                     </div>
                 </form>

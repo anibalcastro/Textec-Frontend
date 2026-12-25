@@ -1,3 +1,4 @@
+import TextecTable from "../TextecTable.jsx";
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Swal from "sweetalert2";
@@ -124,7 +125,7 @@ const FiltroClientes = ({ datos }) => {
         </select>
       </div>
 
-      <table id="tabla-clientes" className="tabla-medidas">
+      <TextecTable cards id="tabla-clientes" className="tabla-medidas">
         <thead>
           <tr>
             <th>#</th>
@@ -155,7 +156,7 @@ const FiltroClientes = ({ datos }) => {
     </tr>
   )}
 </tbody>
-      </table>
+      </TextecTable>
 
       <div className="pagination">
         {Array.from({ length: totalPages }, (_, index) => (

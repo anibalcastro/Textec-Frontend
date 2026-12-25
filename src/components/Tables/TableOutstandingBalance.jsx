@@ -1,3 +1,4 @@
+import TextecTable from "../TextecTable.jsx";
 import React, { useState } from "react";
 
 const TableOutstandingBalance = ({ datos }) => {
@@ -21,7 +22,7 @@ const TableOutstandingBalance = ({ datos }) => {
 
     return (
         <React.Fragment>
-            <table id="tabla-reparacion" className="tabla-medidas">
+            <TextecTable cards id="tabla-reparacion" className="tabla-medidas">
                 <thead>
                     <tr>
                         <th>#</th>
@@ -45,7 +46,7 @@ const TableOutstandingBalance = ({ datos }) => {
                             </tr>
                         ))}
                 </tbody>
-            </table>
+            </TextecTable>
 
             <div className="pagination">
                 {Array.from({ length: totalPages }, (_, index) => (

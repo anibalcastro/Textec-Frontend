@@ -1,3 +1,4 @@
+import TextecTable from "../../components/TextecTable.jsx";
 import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
@@ -220,7 +221,7 @@ const CreatePerson = () => {
 
                 <Header title="Personas" />
 
-                <table className="tabla-medidas">
+                <TextecTable className="tabla-medidas">
                     <thead>
                         <tr>
                             <th>Prenda</th>
@@ -254,7 +255,7 @@ const CreatePerson = () => {
                                 </tr>
                             ))}
                     </tbody>
-                </table>
+                </TextecTable>
 
                 <hr className="division"></hr>
 

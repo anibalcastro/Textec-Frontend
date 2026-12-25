@@ -1,22 +1,20 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { FiArrowUpRight, FiScissors, FiPieChart, FiUsers, FiDollarSign, FiBox, FiTrendingUp } from "react-icons/fi";
 
-const CardReports = (props) => {
-    const { titulo, descripcion, color, link } = props;
-
-    return (
-        <React.Fragment>
-            <Link to={link}>
-                <button style={{ background: "none", border: "none" }}>
-                    <div className="card-body-reportes" style={{ background: color }}>
-                        <h5 className="card-title">{titulo}</h5>
-                        <p className="card-number">{descripcion}</p>
-                    </div>
-                </button>
-            </Link>
-
-        </React.Fragment>
-    );
+const icons = {
+  "/reporte/mediciones/clientes/empresa": FiScissors,
+  "/reporte/ventas": FiTrendingUp,
+  "/reporte/saldos_pendientes": FiDollarSign,
+  "/reporte/inventario": FiBox,
+  "/reporte/producto_vendido": FiPieChart,
+  "/reporte/clientes": FiUsers
 };
-
-export default CardReports;
+export default function CardReports({titulo, descripcion, link}) {
+  const Icon = icons[link] || FiPieChart;
+  return <Link className="tt-report" to={link}>
+    <i><Icon/></i><FiArrowUpRight/>
+    <strong>{titulo}</strong>
+    {descripcion && <small>{descripcion}</small>}
+  </Link>;
+}

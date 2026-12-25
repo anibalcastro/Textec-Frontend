@@ -1,3 +1,4 @@
+import TextecTable from "../TextecTable.jsx";
 import { textechFetch } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useState, useEffect } from "react";
@@ -198,7 +199,7 @@ const FilterRepair = ({ datos }) => {
         </div>
       </div>
 
-      <table id="tabla-reparacion" className="tabla-medidas">
+      <TextecTable cards id="tabla-reparacion" className="tabla-medidas">
         <thead>
           <tr>
             <th>#</th>
@@ -235,12 +236,12 @@ const FilterRepair = ({ datos }) => {
                   </Link>
                 </td>
                 <td>{nameCompany(dato.id_empresa)}</td>
-                <td>{dato.estado}</td>
+                <td><span className="tt-status" data-state={dato.estado}>{dato.estado}</span></td>
                 <td>{formatDate(dato.fecha)}</td>
               </tr>
             ))}
         </tbody>
-      </table>
+      </TextecTable>
 
       <div className="pagination">
         {Array.from({ length: totalPages }, (_, index) => (

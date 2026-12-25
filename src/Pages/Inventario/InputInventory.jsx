@@ -1,3 +1,4 @@
+import TextecTable from "../../components/TextecTable.jsx";
 import { textechFetch, puedeEditar } from "../../textechHttp.js";
 import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
@@ -513,7 +514,7 @@ const InputInventory = () => {
       <hr className="division"></hr>
 
       <Header title="Inventario por agregar" />
-      <table className="tabla-medidas">
+      <TextecTable className="tabla-medidas">
         <thead>
           <tr>
             <th>Nombre</th>
@@ -545,7 +546,7 @@ const InputInventory = () => {
               </tr>
             ))}
         </tbody>
-      </table>
+      </TextecTable>
 
       <hr className="division"></hr>
 
