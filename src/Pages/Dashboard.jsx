@@ -1,175 +1,106 @@
-import { textechFetch } from "../textechHttp.js";
-import { TEXTECH_API_ORIGIN } from "../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
-import Logo from "../Images/Logos/Logo Textech.webp";
-import Card from "../components/card-information/card";
+import { Link } from "react-router-dom";
 import Cookies from "js-cookie";
+import { FiArrowUpRight, FiArrowRight, FiBriefcase, FiCalendar, FiClipboard, FiGrid,
+  FiPlus, FiRefreshCw, FiScissors, FiUsers, FiPackage } from "react-icons/fi";
+import { textechFetch, puedeEditar } from "../textechHttp.js";
+import { TEXTECH_API_ORIGIN } from "../textechApiOrigin.js";
+import marca from "../Images/Logos/Icono.webp";
+import "./TextecInicio.css";
+
+const metrics = [
+  ["Clientes", "clientes/cantidad/cantidad", "cantidad_clientes", "/clientes", FiUsers],
+  ["Mediciones", "mediciones/cantidad/cantidad", "cantidad_mediciones", "/mediciones", FiScissors],
+  ["Empresas", "empresas/cantidad", "cant_empresas", "/empresas", FiBriefcase],
+];
+const stages = [
+  ["En taller", "cantidad_taller", "#146864"],
+  ["Entrega en tienda", "cantidad_entrega_tienda", "#df9950"],
+  ["Entregados al cliente", "cantidad_entrega_cliente", "#83bab4"],
+];
+const shortcuts = [
+  ["Pedidos", "/orden", FiClipboard], ["Calendario", "/calendario", FiCalendar],
+  ["Inventario", "/inventario", FiPackage], ["Reparaciones", "/reparaciones", FiGrid],
+];
+const format = n => n == null ? "—" : Number(n).toLocaleString("es-CR");
+function count(data, key) {
+  const n = data[key];
+  if (n == null || n === "" || !Number.isSafeInteger(Number(n)) || Number(n) < 0) {
+    throw new Error("Cantidad no disponible");
+  }
+  return Number(n);
+}
 
 export default function Dashboard() {
-  const token = Cookies.get("jwtToken");
-  const [cantidadClientes, setCantidadCliente] = useState("");
-  const [cantidadMedidas, setCantidadMedidas] = useState("");
-  const [cantidadEmpresas, setCantidadEmpresas] = useState("");
-  const [cantidadOrdenes, setCantidadOrdenes] = useState("");
-  const [ordenesTaller, setOrdenesTaller] = useState(0);
-  const [ordenesEntregaTienda, setOrdenesEntregaTienda] = useState(0);
-  const [ordenesEntregadaCliente, setOrdenesEntregadaCliente] = useState(0);
-
+  const role = Cookies.get("role");
+  const [attempt, retry] = useState(0);
+  const [stats, setStats] = useState({ values: [], loading: true });
   useEffect(() => {
-
-    validarYEliminarLocalStorage("filtro");
-    validarYEliminarLocalStorage("tipoFiltro");
-    validarYEliminarLocalStorage("currentPage");
-    validarYEliminarLocalStorage("filtroClientes");
-    validarYEliminarLocalStorage("tipoFiltroClientes");
-
-    const consultaCantidadClientes = async () => {
-      var myHeaders = new Headers();
-      myHeaders.append("Authorization", `Bearer ${token}`);
-
-      var requestOptions = {
-        method: "GET",
-        headers: myHeaders,
-        redirect: "follow",
-      };
-
-      const response = await textechFetch(
-        (TEXTECH_API_ORIGIN + "/api/v1/clientes/cantidad/cantidad"),
-        requestOptions
-      );
-      const result = await response.json();
-
-      const { cantidad_clientes } = result;
-      setCantidadCliente(cantidad_clientes);
-    };
-
-    const consultaCantidadMedidas = async () => {
-      var myHeaders = new Headers();
-      myHeaders.append("Authorization", `Bearer ${token}`);
-
-      var requestOptions = {
-        method: "GET",
-        headers: myHeaders,
-        redirect: "follow",
-      };
-
-      const response = await textechFetch(
-        (TEXTECH_API_ORIGIN + "/api/v1/mediciones/cantidad/cantidad"),
-        requestOptions
-      );
-      const result = await response.json();
-
-      if (result.hasOwnProperty("cantidad_mediciones")) {
-        const { cantidad_mediciones } = result;
-        setCantidadMedidas(cantidad_mediciones);
-      }
-    };
-
-    const consultaCantidadEmpresa = () => {
-      var myHeaders = new Headers();
-      myHeaders.append("Authorization", `Bearer ${token}`);
-
-      var requestOptions = {
-        method: "GET",
-        headers: myHeaders,
-        redirect: "follow",
-      };
-
-      textechFetch(
-        (TEXTECH_API_ORIGIN + "/api/v1/empresas/cantidad"),
-        requestOptions
-      )
-        .then((response) => response.json())
-        .then((result) => {
-          let cantidad = result.cant_empresas;
-          setCantidadEmpresas(cantidad);
-        })
-        .catch((error) => console.log("error", error));
-    };
-
-    const consultaCantidadPedidos = () => {
-      var myHeaders = new Headers();
-      myHeaders.append("Authorization", `Bearer ${token}`);
-
-      var requestOptions = {
-        method: "GET",
-        headers: myHeaders,
-        redirect: "follow",
-      };
-
-      textechFetch(
-        (TEXTECH_API_ORIGIN + "/api/v1/ordenes/cantidad"),
-        requestOptions
-      )
-        .then((response) => response.json())
-        .then((result) => {
-          setOrdenesTaller(result.cantidad_taller);
-          setOrdenesEntregaTienda(result.cantidad_entrega_tienda);
-          setOrdenesEntregadaCliente(result.cantidad_entrega_cliente);
-
-          const sumaTotal =
-            parseInt(result.cantidad_taller) +
-            parseInt(result.cantidad_entrega_tienda) +
-            parseInt(result.cantidad_entrega_cliente);
-
-          setCantidadOrdenes(sumaTotal);
-        })
-        .catch((error) => console.log("error", error));
-    };
-
-    consultaCantidadEmpresa();
-    consultaCantidadClientes().catch(error => console.warn(error.message));
-    consultaCantidadMedidas().catch(error => console.warn(error.message));
-    consultaCantidadPedidos();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  /** Funcion para eliminar el localstorage las opciones de filtro */
-  const validarYEliminarLocalStorage = (campo) => {
-    if (localStorage.getItem(campo) !== null) {
-      localStorage.removeItem(campo);
+    for (const key of ["filtro", "tipoFiltro", "currentPage", "filtroClientes", "tipoFiltroClientes"]) {
+      localStorage.removeItem(key);
     }
-  };
-  
-
+  }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    setStats(prev => ({ ...prev, loading: true, failed: false }));
+    async function load(path) {
+      const res = await textechFetch(TEXTECH_API_ORIGIN + "/api/v1/" + path, { signal });
+      if (!res.ok) throw new Error("Consulta fallida");
+      return res.json();
+    }
+    const jobs = metrics.map(([, path, key]) => load(path).then(data => count(data, key)));
+    jobs.push(load("ordenes/cantidad").then(data => stages.map(([, key]) => count(data, key))));
+    Promise.allSettled(jobs).then(results => {
+      if (signal.aborted) return;
+      setStats({ values: results.map(r => r.value), loading: false,
+        failed: results.some(r => r.status === "rejected"), time: new Date() });
+    });
+    return () => controller.abort();
+  }, [attempt]);
+  const values = stats.values[3];
+  const total = values?.reduce((a,b) => a + b, 0);
+  const pct = i => total ? 100 * values[i] / total : 0;
+  const ring = total ? `conic-gradient(${stages[0][2]} 0 ${pct(0)}%, ${stages[1][2]} 0 ${pct(0)+pct(1)}%, ${stages[2][2]} 0)` : "#e5eeec";
+  const date = new Date().toLocaleDateString("es-CR", {day:"numeric", month:"long", year:"numeric", timeZone:"America/Costa_Rica"});
+  const valid = puedeEditar(role) || role === "Visor";
   return (
-    <React.Fragment>
-      <h2 className="titulo-encabezado">Inicio</h2>
-
-      <div className="information">
-        <Card
-          titulo="Orden de Pedidos"
-          numero={cantidadOrdenes}
-          color="#6d949c"
-        />
-
-        <Card
-          titulo="Orden de Pedidos Taller"
-          numero={ordenesTaller}
-          color="#94744C"
-        />
-
-        <Card
-          titulo="Orden de Pedidos Entregada tienda"
-          numero={ordenesEntregaTienda}
-          color="#6d949c"
-        />
-
-        <Card
-          titulo="Orden de Pedidos Entregada cliente"
-          numero={ordenesEntregadaCliente}
-          color="#94744C"
-        />
-
-        <Card titulo="Medidas" numero={cantidadMedidas} color="#6d949c" />
-
-        <Card titulo="Clientes" numero={cantidadClientes} color="#94744C" />
-
-        <Card titulo="Empresas" numero={cantidadEmpresas} color="#6d949c" />
+    <section className="tx tx-home" lang="es" aria-label="Inicio">
+      <div className="tx-top">
+        <div className="tx-brand"><img src={marca} alt="" />TEX TEC</div>
+        <div className="tx-user"><span><FiCalendar/>{date}</span><b>{role === "Admin" ? "Administrador" : valid ? role : "Sin rol"}</b></div>
       </div>
-      <div className="container-logo">
-        <img src={Logo} className="logo-textec" alt="Logo" />
+      <div className="tx-heading">
+        <div><h1>Resumen general</h1>
+          <p aria-live="polite">{stats.loading ? "Actualizando…" : stats.failed ? "Algunos datos no están disponibles." :
+            "Actualizado a las " + stats.time?.toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Costa_Rica"})}</p>
+        </div>
+        <div className="tx-controls">
+          <button className="tx-refresh" title="Actualizar" aria-label="Actualizar datos" disabled={stats.loading} onClick={() => retry(n => n+1)}><FiRefreshCw/></button>
+          {puedeEditar(role) && <Link className="tx-button" to="/orden/registro"><FiPlus/>Nuevo pedido</Link>}
+        </div>
       </div>
-    </React.Fragment>
+      {stats.failed && <div role="alert">Revisá tu conexión o tus permisos. <button onClick={() => retry(n => n+1)}>Reintentar</button></div>}
+      <div className="tx-stats">
+        {metrics.map(([name,,,url,Icon],i) => <Link className="tx-card tx-metric" key={name} to={url}>
+          <i><Icon/></i><div>{name}<strong>{format(stats.values[i])}</strong></div><FiArrowUpRight/>
+        </Link>)}
+      </div>
+      <div className="tx-grid">
+        <section className="tx-card tx-orders">
+          <div className="tx-row"><h2>Estado de pedidos</h2><Link to="/orden">Ver pedidos <FiArrowRight/></Link></div>
+          <div className="tx-chart">
+            <div className="tx-ring" style={{background:ring}}><div><strong>{format(total)}</strong>Pedidos</div></div>
+            <div className="tx-legend">{stages.map(([name,key,color],i) =>
+              <div key={key}><i style={{background:color}}/>{name}<b>{format(values?.[i])}</b></div>)}</div>
+          </div>
+        </section>
+        <section className="tx-card tx-links">
+          <h2>Accesos rápidos</h2>
+          {valid && shortcuts.map(([name,path,Icon]) => <Link key={path} to={path}><Icon/>{name}<FiArrowRight/></Link>)}
+          {!valid && <p>Consultá con administración para asignar tu rol.</p>}
+        </section>
+      </div>
+    </section>
   );
 }

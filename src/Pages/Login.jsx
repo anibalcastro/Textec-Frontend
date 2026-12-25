@@ -1,121 +1,72 @@
-import { textechFetch } from "../textechHttp.js";
-import { TEXTECH_API_ORIGIN } from "../textechApiOrigin.js";
 import React, { useState } from "react";
 import Cookies from "js-cookie";
-import { useNavigate } from 'react-router-dom';
-import Icono from "../Images/Logos/Icono.webp";
+import { FiArrowRight, FiEye, FiEyeOff, FiLock, FiMail } from "react-icons/fi";
+import { textechFetch } from "../textechHttp.js";
+import { TEXTECH_API_ORIGIN } from "../textechApiOrigin.js";
+import marca from "../Images/Logos/Icono.webp";
+import "./TextecInicio.css";
 
-import Swal from 'sweetalert2';
+export default function Login() {
+  const [visible, setVisible] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
 
-
-const Login = () => {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const navigate = useNavigate();
-
-  const handleUsernameChange = (event) => {
-    setUsername(event.target.value);
-  };
-
-  const handlePasswordChange = (event) => {
-    setPassword(event.target.value);
-  };
-
-  const handleSubmit = (event) => {
+  async function entrar(event) {
     event.preventDefault();
-
-    var myHeaders = new Headers();
-    myHeaders.append(
-      "Cookie",
-      "XSRF-TOKEN=eyJpdiI6ImFVVjJQVHlnZ0NlalpnWHJLUTQ0Nnc9PSIsInZhbHVlIjoiSVdjZzRFaUc0TFkrbE4yS2d6SXRVWDU5WjBUckR6NWsxQVFKNXp1cWlUSm0raGlWdTREMDhkNEV6dDFOZVBqcldCajVPNVMwUWJINll5c0JZNjlZSk40M3hPTjVibU1lc2pSWno4QmpNUkdpMVh1bmhNS01QTFlMek5MVjJpOEYiLCJtYWMiOiI4ZWJhZmJkMTY2NGY4OThhNTc2MmQzZDhhOWJhMDZhMjIwMjAxZjQ2OTdiMjc2OThmMjI5OTRkNDExZWRiMjc3IiwidGFnIjoiIn0%3D; laravel_session=eyJpdiI6IjdBMTVkalN3dFJ2dVBRRkpZWEwwZ1E9PSIsInZhbHVlIjoiWU5lcWhUd2tacVArZXpwblI1a3ZXWVBpcmxBVDIvNTdseW8vV3ZFOWlMVXBEM1B0cDU3d3VNQjc4RmVsS2FpTm1MUmVPUSt4cDNld2NTVVFGT3FMdTBkQTBzSVFoVWFUTnBmb1pNT2ZwWXZvZmRUUzRQUDFKQ3djYTBXZXMvYkEiLCJtYWMiOiIzYzk1ZTE5OGU3YjE2NDc2NzY5OTFiMGUxOTBmYzI2MzNiNjY2ZjhmODI0OGNmYmQ0ZTRhNmZlMjlkYWJkZDI1IiwidGFnIjoiIn0%3D"
-    );
-
-    var formdata = new FormData();
-    formdata.append("email", username);
-    formdata.append("password", password);
-
-    var requestOptions = {
-      method: "POST",
-      headers: myHeaders,
-      body: formdata,
-      redirect: "follow",
-    };
-
-    textechFetch((TEXTECH_API_ORIGIN + "/api/v1/login"), requestOptions)
-      .then((response) => response.json())
-      .then((result) => {
-        // console.log(result);
-
-        const { token, status, role } = result; // Desestructurar las propiedades del resultado
-
-        // eslint-disable-next-line eqeqeq
-        if (status == 200) {
-          Cookies.set("jwtToken", token, { expires: 7 });
-          Cookies.set("role", role, { expires: 7 });
-
-
-          Swal.fire(
-            'Bienvenido!',
-            'Nos alegra tenerte aquí. Con nuestra plataforma, puedes gestionar todas las operaciones de la empresa textil de manera rápida y eficiente.',
-            'success'
-          ).then(result => {
-            if (result.isConfirmed) {
-              navigate('/');
-              window.location.reload();
-            }
-            else {
-              navigate('/');
-              window.location.reload();
-            }
-          })
-        } else {
-          Swal.fire(
-            'Error!',
-            'Correo electrónico o contraseña incorrecta!',
-            'error'
-          )
-        }
-      })
-      .catch((error) => console.log("error", error));
-
-    setUsername("");
-    setPassword("");
-  };
+    if (pending) return;
+    const body = new FormData(event.currentTarget);
+    body.set("email", body.get("email").trim());
+    setPending(true);
+    setError("");
+    try {
+      const res = await textechFetch(TEXTECH_API_ORIGIN + "/api/v1/login", { method: "POST", body });
+      const { token, status, role } = await res.json();
+      if (!res.ok || Number(status) !== 200 || !token) {
+        setError("Revisá el correo y la contraseña e intentá de nuevo.");
+        return;
+      }
+      Cookies.set("jwtToken", token, { expires: 7 });
+      if (role) Cookies.set("role", role, { expires: 7 });
+      else Cookies.remove("role");
+      window.location.replace("/");
+    } catch {
+      setError("No se pudo iniciar sesión. Intentá de nuevo en unos segundos.");
+    } finally {
+      setPending(false);
+    }
+  }
 
   return (
-    <React.Fragment>
-      <div className="container login">
-        <img src={Icono} className="icono-textech" alt="icono textech" />
-        <form className="form-login" onSubmit={handleSubmit}>
-          <div className="label-input">
-            <label className="lb_login" htmlFor="username">Correo electronico:</label>
-            <input
-              type="text"
-              id="username"
-              value={username}
-              onChange={handleUsernameChange}
-              autoComplete="username"
-              required
-            />
+    <section className="tx tx-login" lang="es" aria-label="Acceso a Textec">
+      <div className="tx-panel">
+        <div className="tx-brand"><img src={marca} alt="" />TEX TEC</div>
+        <form onSubmit={entrar} aria-busy={pending}>
+          <span className="tx-caption">Portal interno</span>
+          <h1>Iniciar sesión</h1>
+          <p>Ingresá con tu cuenta de Textec.</p>
+          <label htmlFor="username">Correo electrónico</label>
+          <div className="tx-field">
+            <FiMail aria-hidden="true"/>
+            <input type="email" id="username" name="email" placeholder="nombre@empresa.com" autoComplete="username" required />
           </div>
-          <div className="label-input">
-            <label className="lb_login" htmlFor="password">Contraseña:</label>
-            <input
-              type="password"
-              id="password"
-              value={password}
-              onChange={handlePasswordChange}
-              autoComplete="current-password"
-              required
-            />
+          <label htmlFor="password">Contraseña</label>
+          <div className="tx-field">
+            <FiLock aria-hidden="true"/>
+            <input id="password" type={visible ? "text" : "password"} name="password" placeholder="Tu contraseña" autoComplete="current-password" required />
+            <button type="button" aria-label={visible ? "Ocultar contraseña" : "Mostrar contraseña"} onClick={() => setVisible(!visible)}>
+              {visible ? <FiEyeOff/> : <FiEye/>}
+            </button>
           </div>
-          <button className="btn-ingresar" type="submit">
-            Ingresar
+          {error && <div role="alert">{error}</div>}
+          <button className="tx-button" type="submit" disabled={pending}>
+            {pending ? "Ingresando…" : "Ingresar"} <FiArrowRight/>
           </button>
         </form>
+        <small>Textec Uniformes &nbsp; · &nbsp; Costa Rica</small>
       </div>
-    </React.Fragment>
+      <div className="tx-fabric" aria-hidden="true">
+        <div><span>Textec Uniformes</span><strong>Del taller a la entrega.</strong></div>
+      </div>
+    </section>
   );
-};
-
-export default Login;
+}
