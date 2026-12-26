@@ -1,162 +1,88 @@
-import { textechFetch } from "../../textechHttp.js";
-/* eslint-disable eqeqeq */
-import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
 import React, { useEffect, useState } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
-import CardMediciones from "../../components/card-mediciones/Card-Mediciones";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import Cookies from "js-cookie";
-import Swal from "sweetalert2";
+import { textechFetch, puedeEditar } from "../../textechHttp.js";
+import { TEXTECH_API_ORIGIN } from "../../textechApiOrigin.js";
+import CardMediciones from "../../components/card-mediciones/Card-Mediciones";
 
-const DetalleClienteMediciones = () => {
-  let [cliente, setCliente] = useState([]);
-  let [mediciones, setMediciones] = useState([]);
-  const token = Cookies.get("jwtToken");
-  const role = Cookies.get("role");
-  let userId = useParams();
+async function consultar(ruta, signal) {
+  const res = await textechFetch(`${TEXTECH_API_ORIGIN}/api/v1/${ruta}`, { signal });
+  if (!res.ok) throw new Error("Consulta fallida");
+  const body = await res.json();
+  return body?.data;
+}
+
+export default function DetalleClienteMediciones() {
+  const { userId } = useParams();
   const navigate = useNavigate();
+  const [intento, reintentar] = useState(0);
+  const [estado, cambiar] = useState(null);
 
   useEffect(() => {
-    obtenerInformacionCliente(userId);
-    obtenerMediciones(userId);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const obtenerInformacionCliente = (parametro) => {
-    let datos = localStorage.getItem("data");
-    datos = JSON.parse(datos);
-
-    const cliente = datos.find(
-      (item) => parseInt(item.id) === parseInt(parametro.userId)
-    );
-
-    if (cliente) {
-      setCliente(cliente);
-    } else {
-      // Manejar caso donde no se encuentra el cliente
-      console.log("Cliente no encontrado");
-    }
-  };
-
-  const obtenerMediciones = (parametro) => {
-    const myHeaders = new Headers({
-      Authorization: `Bearer ${token}`,
-    });
-
-    const requestOptions = {
-      method: "GET",
-      headers: myHeaders,
-      redirect: "follow",
-    };
-
-    //console.log(`https://api.textechsolutionscr.com/apiv1/medicion/${parametro.userId}`)
-
-    textechFetch(
-      `${TEXTECH_API_ORIGIN}/api/v1/medicion/${parametro.userId}`,
-      requestOptions
-    )
-      .then((response) => response.json())
-      .then((result) => {
-        if (result && result.hasOwnProperty("data")) {
-          const { data } = result;
-          console.log(data);
-          
-          // Actualizamos el estado con las mediciones del cliente
-          setMediciones(data);
-        } else {
-          // Muestra un mensaje de información con un valor por defecto si `mensaje` no está definido
-          const mensajeError = result?.mensaje || "No se encontró información";
-          Swal.fire("Info", mensajeError, "info");
+    const control = new AbortController();
+    const { signal } = control;
+    const timer = setTimeout(() => control.abort(), 25000);
+    let activo = true;
+    cambiar(null);
+    async function cargar() {
+      try {
+        if (!/^[1-9][0-9]*$/.test(userId)) throw new Error("ID inválido");
+        const [cliente, datos] = await Promise.all([
+          consultar(`cliente/${userId}`, signal),
+          consultar(`medicion/${userId}`, signal),
+        ]);
+        if (!cliente || typeof cliente.nombre !== "string" ||
+            (cliente.id != null && String(cliente.id) !== userId) ||
+            !datos || typeof datos !== "object") throw new Error("Datos inválidos");
+        const mediciones = Object.values(datos);
+        if (mediciones.some(m => !m?.id || (m.id_cliente != null && String(m.id_cliente) !== userId))) {
+          throw new Error("Medición inválida");
         }
-      })
-      .catch((error) => {
-        Swal.fire("Ha ocurrido un error en la petición!", `${error}`, "error");
-
-        // Si hay un error, intentar obtener las mediciones desde el localStorage
-        let storedMedidas = localStorage.getItem("medidas");
-
-        if (storedMedidas) {
-          storedMedidas = JSON.parse(storedMedidas);
-
-          const arrayMedicionesUsuario = storedMedidas.filter(
-            (item) => item.id_cliente == parametro.userId
-          );
-          setMediciones(arrayMedicionesUsuario);
-        } else {
-          console.log("No se encontraron datos en localStorage.");
-        }
-      });
-  };
-
-  const randomColores = () => {
-    let listaColores = ["#94744C", "#6d949c"];
-    let randomIndex = Math.floor(Math.random() * listaColores.length);
-    return listaColores[randomIndex];
-  };
-
-  if (!mediciones || mediciones.length === 0) {
-    Swal.fire({
-      title: "Cargando los datos...",
-      allowOutsideClick: false,
-      showConfirmButton: false,
-      timer: 1000, // Duración en milisegundos (10 segundos),
-    });
-  }
-
-  const goBack = () => {
-    navigate(-1);
-  };
-
-  const validarPermisos = () => {
-    if (role === "Admin" || role === "Colaborador") {
-      return true;
+        if (activo) cambiar({ userId, cliente, mediciones });
+      } catch {
+        if (activo) cambiar({ userId, error: true });
+      } finally {
+        clearTimeout(timer);
+      }
     }
-    return false;
-  };
+    cargar();
+    return () => { activo = false; clearTimeout(timer); control.abort(); };
+  }, [userId, intento]);
 
-  const permisosColaborador = validarPermisos();
-
+  const actual = estado?.userId === userId ? estado : null;
+  const cliente = actual?.cliente;
+  const mediciones = actual?.mediciones;
+  const unir = (campos, separador) => campos.filter(v => typeof v === "string" && v.trim()).join(separador);
+  const empresa = cliente && unir([cliente.empresa, cliente.departamento], " - ");
   return (
-    <React.Fragment>
+    <>
       <div className="container detalle-cliente-contenedor">
-        <h2 className="titulo-encabezado">{`${cliente.nombre} ${cliente.apellido1} ${cliente.apellido2}`}</h2>
-        <h3 className="titulo-encabezado">{`${cliente.empresa} - ${cliente.departamento} `}</h3>
+        <h2 className="titulo-encabezado">
+          {cliente ? unir([cliente.nombre, cliente.apellido1, cliente.apellido2], " ") : "Mediciones"}
+        </h2>
+        {empresa && <h3 className="titulo-encabezado">{empresa}</h3>}
       </div>
-
-      <hr className="division"></hr>
-
+      <hr className="division" />
       <div className="container mediciones-cliente-contenedor">
         <div className="container mediciones-card">
-          {Object.entries(mediciones).length === 0 ? (
-            <p>No hay mediciones registradas para este cliente.</p>
-          ) : (
-            Object.entries(mediciones).map(([key, value]) => (
-              <CardMediciones
-                key={key}
-                articulo={value.articulo}
-                fecha={value.fecha}
-                color={randomColores()}
-                id={value.id}
-              />
-            ))
-          )}
+          {!actual && <p role="status">Cargando mediciones…</p>}
+          {actual?.error && <div role="alert">
+            <p>No se pudieron cargar los datos de este cliente.</p>
+            <button className="btn-registrar" onClick={() => reintentar(n => n + 1)}>Reintentar</button>
+          </div>}
+          {mediciones?.length === 0 && <p>No hay mediciones registradas para este cliente.</p>}
+          {mediciones?.map((m, i) => (
+            <CardMediciones key={m.id} id={m.id} articulo={String(m.articulo ?? "Medición")}
+              fecha={String(m.fecha ?? "")} color={i % 2 ? "#6d949c" : "#94744C"} />
+          ))}
         </div>
       </div>
-
-      <hr className="division"></hr>
-
+      <hr className="division" />
       <div className="container botones-contenedor">
-        <button className="btn-registrar" onClick={() => goBack()}>
-          Regresar
-        </button>
-
-        {permisosColaborador && (
-          <Link to={`/mediciones/registro/cliente/${userId.userId}`}>
-            <button className="btn-registrar">Agregar</button>
-          </Link>
-        )}
+        <button className="btn-registrar" onClick={() => window.history.state?.idx > 0 ? navigate(-1) : navigate("/mediciones")}>Regresar</button>
+        {cliente && puedeEditar(Cookies.get("role")) &&
+          <Link className="btn-registrar" to={`/mediciones/registro/cliente/${userId}`}>Agregar</Link>}
       </div>
-    </React.Fragment>
+    </>
   );
-};
-
-export default DetalleClienteMediciones;
+}
